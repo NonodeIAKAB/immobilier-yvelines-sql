@@ -2,7 +2,7 @@
 -- Table des ventes : une ligne par vente, toutes les ventes, avec leurs étiquettes.
 -- Grain : 1 ligne = 1 vente (id_mutation). 117 635 lignes attendues.
 -- Aucune vente n'est retirée ici : les exclusions (règles R1 à R5, voir D-002)
--- sont appliquées dans 03_ventes_analyse.sql, ce qui permet de construire l'entonnoir.
+-- sont appliquées dans 03_ventes_motif.sql, ce qui permet de construire l'entonnoir.
 -- Dépend de : dvf_brut (00), logements_par_vente (01).
 -- =====================================================================================
 

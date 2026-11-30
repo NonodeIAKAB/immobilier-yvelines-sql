@@ -125,3 +125,110 @@ s'accumulent sur des valeurs absurdes (32 maisons sous 100 €/m²).
 
 **Test de sensibilité.** Médiane des maisons : 3 921 €/m² avec la borne à 1 000,
 3 908 €/m² avec la borne à 500 (− 0,3 %, + 267 maisons). Les conclusions ne dépendent pas du seuil.
+
+**Entonnoir après correction.** R4 : 885 → 481 ventes ; retenue : 87 117 → 87 521 (+ 404 : 267 maisons,
+137 appartements), soit 74,4 % des 117 635 ventes. Total inchangé (`sql/analyses/entonnoir_et_bornes_r4.sql`).
+
+## D-007 Indicateur de prix : la médiane, pas la moyenne
+
+**Constat.** La distribution des prix au m² est asymétrique : un plancher, mais une longue traîne
+de biens d'exception et d'erreurs de surface résiduelles. Sur les 87 521 ventes retenues :
+
+| | Moyenne | Médiane | Écart |
+|---|---|---|---|
+| Maisons | 4 471 €/m² | 3 908 €/m² | + 14,4 % |
+| Appartements | 4 418 €/m² | 4 113 €/m² | + 7,4 % |
+
+La moyenne inverse le classement : elle présente les maisons comme plus chères au m²
+que les appartements, alors que la médiane montre l'inverse.
+
+**Décision.** Tous les prix au m² du projet sont des médianes (`PERCENTILE_CONT(0.5)`),
+l'indicateur utilisé par les Notaires de France et l'INSEE. La médiane décrit le bien typique
+et dépend peu des seuils de nettoyage (− 0,3 % entre les deux bornes testées, voir D-006).
+Requête : `sql/analyses/mediane_vs_moyenne.sql`.
+
+## D-008 Neuf et ancien analysés séparément
+
+**Constat.** Le neuf (VEFA) et l'ancien sont deux marchés, et la part du neuf a fortement varié :
+
+| Appartements | Avant (2021-2022) | Après (2024-2025) |
+|---|---|---|
+| Part du neuf | 12,0 % | 4,1 % |
+| Prix au m² médian, neuf | 4 937 € | 4 847 € (− 1,8 %) |
+| Prix au m² médian, ancien | 4 063 € | 3 920 € (− 3,5 %) |
+
+Le neuf est environ 22 % plus cher au m². Une médiane qui mélange neuf et ancien baisse mécaniquement
+quand la part du neuf diminue : elle mesure le changement du panier de biens vendus, pas l'évolution
+des prix. Pour les maisons, le neuf pèse moins de 1 % des ventes.
+
+**Décision.** Neuf et ancien ne sont jamais mélangés : tous les calculs de prix sont faits par
+type de bien et par état (`GROUP BY` et `PARTITION BY type_bien, etat`). Le neuf, peu présent
+dans chaque commune, est analysé surtout au niveau du département.
+
+**Volumes de transactions.** Comptés sur les ventes retenues et sur celles exclues par R4 ou R5 :
+ces règles écartent un prix inexploitable, pas une transaction.
+
+**Constat de marché.** Ventes d'appartements neufs − 78 % pour un prix quasi stable (− 1,8 %) :
+les promoteurs se sont ajustés par les volumes, les vendeurs particuliers par les prix.
+Requête : `sql/analyses/effets_de_composition.sql` (partie 1).
+
+## D-009 Effet de taille et fiabilité des médianes communales
+
+**Constat.** La Queue-les-Yvelines (maisons anciennes, 38 ventes par période) affiche + 21,6 % de prix
+au m². Mais la surface médiane des maisons vendues passe de 117 à 99 m² (− 15 %), et une petite maison
+coûte plus cher au m². Ordre de grandeur du prix d'une maison entière : environ + 3 %.
+Requête : `sql/analyses/effets_de_composition.sql` (partie 2).
+
+**Décision.** Le seuil de 30 ventes par période est conservé (D-010). Le classement communal ajoute
+deux alertes :
+- `variation_surface_pct` : une variation de surface médiane de plus de 10 % signale un effet de taille ;
+- `fiabilite` : « faible » si l'une des deux périodes compte moins de 50 ventes.
+
+Les communes ne sont pas supprimées : le lecteur voit le classement complet et sait quelles lignes
+lire avec prudence.
+
+## D-010 Seuil de 30 ventes par période pour les médianes communales
+
+**Question.** Peut-on comparer des communes qui n'ont que quelques ventes ? Et le seuil doit-il porter
+sur le total ou sur chaque période ?
+
+**Test.** Variation du prix au m² médian (ancien, avant / après) pour tous les couples commune x type
+de bien, sans seuil, regroupés selon le nombre de ventes de la période la moins fournie
+(`sql/analyses/seuil_fiabilite.sql`) :
+
+| Ventes (période la plus faible) | Lignes | P10 | P90 | Largeur P10-P90 | Extrêmes |
+|---|---|---|---|---|---|
+| moins de 10 | 113 | − 21,9 % | + 23,7 % | 45,6 pts | − 80,9 % / + 195,6 % |
+| 10 à 29 | 116 | − 13,7 % | + 12,1 % | 25,8 pts | − 22,9 % / + 23,9 % |
+| 30 à 49 | 46 | − 12,0 % | + 4,4 % | 16,4 pts | − 22,2 % / + 21,6 % |
+| 50 et plus | 133 | − 10,2 % | − 0,7 % | 9,5 pts | − 16,7 % / + 9,0 % |
+
+Moins il y a de ventes, plus la médiane varie par hasard : sans seuil, les premières et les dernières
+places d'un classement reviennent aux plus petits échantillons, pas aux marchés les plus extrêmes.
+
+**Décision.** Au moins 30 ventes dans chaque période (et non au total : la variation est aussi
+fragile que la plus faible des deux médianes, et les volumes ont chuté après la hausse des taux).
+Entre 30 et 49 ventes, la ligne est conservée avec l'alerte « fiabilité faible » (D-009).
+
+## D-011 Chute des volumes : l'ancien repart, le neuf s'effondre encore
+
+**Constat.** Nombre de ventes d'appartements, indice base 100 en 2021
+(périmètre D-008 : ventes retenues + R4 + R5, `sql/analyses/evolution_volumes.sql`) :
+
+| Appartements | 2021 | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| Ancien | 100 | 96,9 | 73,1 | 62,9 | 73,8 |
+| Neuf (VEFA) | 100 | 82,9 | 59,2 | 30,0 | 10,1 |
+
+**Vérification.** Le fichier 2025 couvre bien toute l'année (du 2025-01-02 au 2025-12-31) et l'ancien
+est régulier d'un trimestre à l'autre (de 1 847 à 2 219 ventes). La chute du neuf n'est pas un artefact
+de publication : elle se poursuit pendant l'année (56, 55, 31 puis 21 ventes par trimestre ;
+`sql/analyses/couverture_2025.sql`).
+
+**Lecture.** L'acte de VEFA est signé au lancement des travaux, souvent un à deux ans après la réservation :
+l'effondrement des réservations de 2023-2024 se lit dans les actes de 2024-2025. L'ancien a atteint
+son point bas en 2024 (− 37 %) et repart en 2025 (+ 17 % sur un an).
+
+**Conséquence pour l'analyse.** Les médianes de prix du neuf en 2025 reposent sur 163 ventes
+d'appartements et 4 ventes de maisons : on ne les interprète qu'au niveau du département,
+et pas pour les maisons (D-010).

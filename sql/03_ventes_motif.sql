@@ -19,7 +19,7 @@ SELECT *,
            WHEN surface_habitable IS NULL OR surface_habitable = 0
                THEN 'R5 surface absente'                   -- avant R4 : sans surface, pas de prix au m²
            WHEN prix_m2 < 500 OR prix_m2 > 20000
-               THEN 'R4 prix au m² aberrant'               -- bornes à valider (exercice 16)
+               THEN 'R4 prix au m² aberrant'               -- bornes validées sur les données, voir D-006
            ELSE 'retenue'
        END AS motif,
        -- type de bien, renseigné seulement pour les ventes d'un seul logement

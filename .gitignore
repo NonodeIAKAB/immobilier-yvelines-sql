@@ -1,4 +1,9 @@
+# Données DVF brutes : non publiées (voir docs/decision_log.md, D-000)
 data/raw/
+# Base DuckDB locale : se reconstruit avec les scripts sql/
 *.duckdb
 *.duckdb.wal
+# Environnement Python local
 .venv/
+# Brouillon de requêtes de vérification
+brouillon.sql
