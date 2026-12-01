@@ -1,0 +1,185 @@
+code_commune,nom_commune,type_bien,etat,nb_ventes_avant,nb_ventes_apres,prix_m2_avant,prix_m2_apres,surface_habitable_avant,surface_habitable_apres,nb_ventes_min,variation_pct,variation_surface_pct,fiabilite,alerte_surface,rang_maintien,rang_baisse
+78642,Verneuil-sur-Seine,Appartement,Ancien,218,203,2747.0,2995.0,65.0,65.0,203,9.0,0.0,correcte,false,1,64
+78356,Magny-les-Hameaux,Appartement,Ancien,84,55,2937.0,3145.0,66.0,65.0,55,7.1,-1.5,correcte,false,2,63
+78502,Le Port-Marly,Appartement,Ancien,161,97,4351.0,4624.0,60.0,61.0,97,6.3,1.7,correcte,false,3,62
+78455,Noisy-le-Roi,Appartement,Ancien,56,42,4774.0,5028.0,72.0,68.0,42,5.3,-5.6,faible,false,4,61
+78160,Chevreuse,Appartement,Ancien,43,41,3926.0,4095.0,45.0,42.0,41,4.3,-6.7,faible,false,5,60
+78397,Le Mesnil-Saint-Denis,Appartement,Ancien,50,42,3601.0,3702.0,60.0,47.0,42,2.8,-21.7,faible,true,6,59
+78335,Limay,Appartement,Ancien,117,73,2176.0,2228.0,60.0,60.0,73,2.4,0.0,correcte,false,7,58
+78224,"L'Étang-la-Ville",Appartement,Ancien,47,42,4331.0,4391.0,72.0,66.0,42,1.4,-8.3,faible,false,8,57
+78310,Houdan,Appartement,Ancien,70,52,3320.0,3355.0,52.0,49.0,52,1.1,-5.8,correcte,false,9,56
+78242,Fontenay-le-Fleury,Appartement,Ancien,222,162,3382.0,3410.0,58.0,56.0,162,0.8,-3.4,correcte,false,10,55
+78138,Chanteloup-les-Vignes,Appartement,Ancien,75,51,2660.0,2667.0,47.0,45.0,51,0.3,-4.3,correcte,false,11,53
+78062,Beynes,Appartement,Ancien,90,66,2720.0,2729.0,62.0,58.0,66,0.3,-6.5,correcte,false,11,53
+78643,Vernouillet,Appartement,Ancien,61,41,3615.0,3616.0,55.0,52.0,41,0.0,-5.5,faible,false,13,51
+78401,Meulan-en-Yvelines,Appartement,Ancien,249,137,2500.0,2500.0,54.0,49.0,137,0.0,-9.3,correcte,false,13,51
+78117,Buc,Appartement,Ancien,98,65,5212.0,5185.0,64.0,59.0,65,-0.5,-7.8,correcte,false,15,50
+78005,"Achères",Appartement,Ancien,272,189,3617.0,3597.0,60.0,56.0,189,-0.6,-6.7,correcte,false,16,49
+78481,Le Pecq,Appartement,Ancien,351,264,4309.0,4264.0,66.0,66.0,264,-1.0,0.0,correcte,false,17,48
+78672,Villennes-sur-Seine,Appartement,Ancien,71,45,4222.0,4165.0,65.0,69.0,45,-1.4,6.2,faible,false,18,47
+78490,Plaisir,Appartement,Ancien,549,385,3047.0,2978.0,62.0,61.0,385,-2.3,-1.6,correcte,false,19,46
+78624,Triel-sur-Seine,Appartement,Ancien,136,95,3284.0,3206.0,51.0,48.0,95,-2.4,-5.9,correcte,false,20,45
+78551,Saint-Germain-en-Laye,Appartement,Ancien,1089,837,6624.0,6447.0,65.0,65.0,837,-2.7,0.0,correcte,false,21,44
+78165,Les Clayes-sous-Bois,Appartement,Ancien,307,197,2822.0,2743.0,64.0,63.0,197,-2.8,-1.6,correcte,false,22,43
+78486,Le Perray-en-Yvelines,Appartement,Ancien,65,55,3820.0,3702.0,42.0,42.0,55,-3.1,0.0,correcte,false,23,42
+78146,Chatou,Appartement,Ancien,667,482,4882.0,4727.0,65.0,65.0,482,-3.2,0.0,correcte,false,24,41
+78362,Mantes-la-Ville,Appartement,Ancien,214,144,2588.0,2499.0,60.0,59.0,144,-3.4,-1.7,correcte,false,25,40
+78517,Rambouillet,Appartement,Ancien,589,428,3941.0,3802.0,54.0,55.0,428,-3.5,1.9,correcte,false,26,39
+78126,La Celle-Saint-Cloud,Appartement,Ancien,378,237,3994.0,3848.0,74.0,73.0,237,-3.7,-1.4,correcte,false,27,38
+78621,Trappes,Appartement,Ancien,425,237,2869.0,2756.0,59.0,61.0,237,-3.9,3.4,correcte,false,28,37
+78383,Maurepas,Appartement,Ancien,325,229,2929.0,2811.0,64.0,62.0,229,-4.0,-3.1,correcte,false,29,36
+78015,"Andrésy",Appartement,Ancien,287,188,3223.0,3086.0,67.0,66.0,188,-4.3,-1.5,correcte,false,30,35
+78297,Guyancourt,Appartement,Ancien,424,242,3844.0,3676.0,67.0,66.0,242,-4.4,-1.5,correcte,false,31,33
+78545,"Saint-Cyr-l'École",Appartement,Ancien,486,319,4442.0,4245.0,60.0,63.0,319,-4.4,5.0,correcte,false,31,33
+78423,Montigny-le-Bretonneux,Appartement,Ancien,638,387,3822.0,3649.0,70.0,70.0,387,-4.5,0.0,correcte,false,33,32
+78322,Jouy-en-Josas,Appartement,Ancien,103,68,4095.0,3904.0,78.0,68.0,68,-4.7,-12.8,correcte,true,34,30
+78498,Poissy,Appartement,Ancien,832,609,3831.0,3651.0,61.0,62.0,609,-4.7,1.6,correcte,false,34,30
+78089,"Bonnières-sur-Seine",Appartement,Ancien,38,30,2303.0,2193.0,56.0,57.0,30,-4.8,1.8,faible,false,36,28
+78029,Aubergenville,Appartement,Ancien,204,126,1945.0,1852.0,63.0,68.0,126,-4.8,7.9,correcte,false,36,28
+78158,Le Chesnay-Rocquencourt,Appartement,Ancien,432,239,5335.0,5068.0,67.0,65.0,239,-5.0,-3.0,correcte,false,38,27
+78372,Marly-le-Roi,Appartement,Ancien,431,321,3901.0,3703.0,66.0,66.0,321,-5.1,0.0,correcte,false,39,25
+78586,Sartrouville,Appartement,Ancien,890,552,3868.0,3671.0,61.0,60.0,552,-5.1,-1.6,correcte,false,39,25
+78688,Voisins-le-Bretonneux,Appartement,Ancien,120,82,4508.0,4273.0,62.0,55.0,82,-5.2,-11.3,correcte,true,41,24
+78686,Viroflay,Appartement,Ancien,404,266,5724.0,5420.0,53.0,57.0,266,-5.3,7.5,correcte,false,42,23
+78220,Les Essarts-le-Roi,Appartement,Ancien,56,36,3043.0,2876.0,63.0,64.0,36,-5.5,1.6,faible,false,43,22
+78123,"Carrières-sous-Poissy",Appartement,Ancien,364,219,3955.0,3732.0,54.0,55.0,219,-5.6,1.9,correcte,false,44,21
+78358,Maisons-Laffitte,Appartement,Ancien,598,431,5808.0,5461.0,66.0,68.0,431,-6.0,3.0,correcte,false,45,19
+78133,Chambourcy,Appartement,Ancien,95,63,3742.0,3519.0,80.0,75.0,63,-6.0,-6.3,correcte,false,45,19
+78208,"Élancourt",Appartement,Ancien,617,403,2891.0,2708.0,67.0,68.0,403,-6.3,1.5,correcte,false,47,16
+78440,Les Mureaux,Appartement,Ancien,260,170,1973.0,1849.0,64.0,64.0,170,-6.3,0.0,correcte,false,47,16
+78418,Montesson,Appartement,Ancien,237,161,4422.0,4143.0,61.0,61.0,161,-6.3,0.0,correcte,false,47,16
+78124,"Carrières-sur-Seine",Appartement,Ancien,213,144,5147.0,4812.0,61.0,63.0,144,-6.5,3.3,correcte,false,50,13
+78092,Bougival,Appartement,Ancien,230,119,4520.0,4224.0,63.0,67.0,119,-6.5,6.3,correcte,false,50,13
+78674,Villepreux,Appartement,Ancien,84,69,4418.0,4133.0,61.0,61.0,69,-6.5,0.0,correcte,false,50,13
+78073,"Bois-d'Arcy",Appartement,Ancien,460,293,3323.0,3083.0,65.0,64.0,293,-7.2,-1.5,correcte,false,53,12
+78640,"Vélizy-Villacoublay",Appartement,Ancien,360,271,4451.0,4088.0,65.0,65.0,271,-8.2,0.0,correcte,false,54,11
+78311,Houilles,Appartement,Ancien,519,444,4774.0,4344.0,57.0,60.0,444,-9.0,5.3,correcte,false,55,9
+78650,"Le Vésinet",Appartement,Ancien,279,281,5966.0,5429.0,62.0,58.0,279,-9.0,-6.5,correcte,false,55,9
+78396,Le Mesnil-le-Roi,Appartement,Ancien,75,43,4412.0,4001.0,68.0,68.0,43,-9.3,0.0,faible,false,57,8
+78043,Bailly,Appartement,Ancien,82,54,4168.0,3778.0,83.0,89.0,54,-9.4,7.2,correcte,false,58,7
+78646,Versailles,Appartement,Ancien,2101,1595,7206.0,6494.0,64.0,62.0,1595,-9.9,-3.1,correcte,false,59,6
+78361,Mantes-la-Jolie,Appartement,Ancien,667,436,2724.0,2425.0,57.0,60.0,436,-11.0,5.3,correcte,false,60,5
+78190,Croissy-sur-Seine,Appartement,Ancien,159,147,5878.0,5208.0,65.0,68.0,147,-11.4,4.6,correcte,false,61,4
+78442,"Neauphle-le-Château",Appartement,Ancien,74,44,3640.0,3217.0,58.0,61.0,44,-11.6,5.2,faible,false,62,3
+78172,Conflans-Sainte-Honorine,Appartement,Ancien,512,333,3519.0,3108.0,59.0,60.0,333,-11.7,1.7,correcte,false,63,2
+78350,Louveciennes,Appartement,Ancien,166,107,4614.0,3891.0,89.0,99.0,107,-15.7,11.2,correcte,true,64,1
+78498,Poissy,Appartement,Neuf,325,34,4292.0,5078.0,63.0,49.0,34,18.3,-22.2,faible,true,1,5
+78362,Mantes-la-Ville,Appartement,Neuf,53,34,3559.0,3998.0,61.0,53.0,34,12.3,-13.1,faible,true,2,4
+78586,Sartrouville,Appartement,Neuf,171,121,4288.0,4679.0,57.0,65.0,121,9.1,14.0,correcte,true,3,3
+78545,"Saint-Cyr-l'École",Appartement,Neuf,209,97,5424.0,5500.0,60.0,67.0,97,1.4,11.7,correcte,true,4,2
+78688,Voisins-le-Bretonneux,Appartement,Neuf,91,56,5258.0,4977.0,61.0,83.0,56,-5.3,36.1,correcte,true,5,1
+78513,La Queue-les-Yvelines,Maison,Ancien,38,38,3270.0,3975.0,117.0,99.0,38,21.6,-15.4,faible,true,1,115
+78310,Houdan,Maison,Ancien,76,43,3209.0,3375.0,94.0,92.0,43,5.2,-2.1,faible,false,2,113
+78403,"Mézy-sur-Seine",Maison,Ancien,59,42,2925.0,3077.0,120.0,95.0,42,5.2,-20.8,faible,true,2,113
+78299,Hardricourt,Maison,Ancien,71,39,2942.0,3074.0,95.0,90.0,39,4.5,-5.3,faible,false,4,112
+78190,Croissy-sur-Seine,Maison,Ancien,117,80,7404.0,7596.0,155.0,139.0,80,2.6,-10.3,correcte,true,5,111
+78192,Dammartin-en-Serve,Maison,Ancien,48,31,2684.0,2746.0,108.0,99.0,31,2.3,-8.3,faible,false,6,110
+78128,Cernay-la-Ville,Maison,Ancien,36,35,3477.0,3531.0,117.0,104.0,35,1.6,-11.1,faible,true,7,109
+78233,Feucherolles,Maison,Ancien,77,51,4651.0,4691.0,138.0,134.0,51,0.9,-2.9,correcte,false,8,108
+78537,Saint-Arnoult-en-Yvelines,Maison,Ancien,147,121,3000.0,3000.0,107.0,107.0,121,0.0,0.0,correcte,false,9,106
+78346,Longnes,Maison,Ancien,52,31,2459.0,2459.0,100.0,106.0,31,0.0,6.0,faible,false,9,106
+78576,"Saint-Rémy-l'Honoré",Maison,Ancien,50,33,3945.0,3930.0,140.0,130.0,33,-0.4,-7.1,faible,false,11,105
+78644,"La Verrière",Maison,Ancien,30,30,3724.0,3690.0,88.0,77.0,30,-0.9,-12.5,faible,true,12,104
+78531,Rosny-sur-Seine,Maison,Ancien,153,77,2723.0,2692.0,93.0,95.0,77,-1.1,2.2,correcte,false,13,103
+78591,Septeuil,Maison,Ancien,91,40,2833.0,2799.0,100.0,100.0,40,-1.2,0.0,faible,false,14,101
+78123,"Carrières-sous-Poissy",Maison,Ancien,139,124,3587.0,3543.0,92.0,89.0,124,-1.2,-3.3,correcte,false,14,101
+78420,"Montfort-l'Amaury",Maison,Ancien,69,50,4449.0,4379.0,120.0,112.0,50,-1.6,-6.7,correcte,false,16,100
+78621,Trappes,Maison,Ancien,111,61,3575.0,3512.0,82.0,87.0,61,-1.8,6.1,correcte,false,17,99
+78571,"Saint-Nom-la-Bretèche",Maison,Ancien,136,78,5092.0,4993.0,156.0,153.0,78,-1.9,-1.9,correcte,false,18,98
+78402,"Mézières-sur-Seine",Maison,Ancien,97,59,3265.0,3200.0,103.0,94.0,59,-2.0,-8.7,correcte,false,19,97
+78138,Chanteloup-les-Vignes,Maison,Ancien,129,81,3353.0,3281.0,88.0,87.0,81,-2.1,-1.1,correcte,false,20,96
+78551,Saint-Germain-en-Laye,Maison,Ancien,257,153,7216.0,7058.0,132.0,126.0,153,-2.2,-4.5,correcte,false,21,95
+78126,La Celle-Saint-Cloud,Maison,Ancien,175,114,6794.0,6629.0,135.0,125.0,114,-2.4,-7.4,correcte,false,22,92
+78520,Richebourg,Maison,Ancien,33,30,3077.0,3004.0,111.0,116.0,30,-2.4,4.5,faible,false,22,92
+78380,Maule,Maison,Ancien,179,105,3689.0,3600.0,100.0,96.0,105,-2.4,-4.0,correcte,false,22,92
+78335,Limay,Maison,Ancien,229,154,2677.0,2608.0,91.0,88.0,154,-2.6,-3.3,correcte,false,25,91
+78242,Fontenay-le-Fleury,Maison,Ancien,78,58,4420.0,4299.0,91.0,95.0,58,-2.7,4.4,correcte,false,26,90
+78650,"Le Vésinet",Maison,Ancien,181,151,8851.0,8600.0,144.0,143.0,151,-2.8,-0.7,correcte,false,27,89
+78397,Le Mesnil-Saint-Denis,Maison,Ancien,162,105,3674.0,3566.0,120.0,121.0,105,-2.9,0.8,correcte,false,28,87
+78517,Rambouillet,Maison,Ancien,315,248,3889.0,3777.0,104.0,115.0,248,-2.9,10.6,correcte,true,28,87
+78003,Ablis,Maison,Ancien,86,58,2732.0,2641.0,102.0,108.0,58,-3.3,5.9,correcte,false,30,86
+78337,Limetz-Villez,Maison,Ancien,60,42,2540.0,2450.0,87.0,98.0,42,-3.5,12.6,faible,true,31,85
+78118,Buchelay,Maison,Ancien,66,31,2969.0,2858.0,87.0,90.0,31,-3.7,3.4,faible,false,32,84
+78643,Vernouillet,Maison,Ancien,198,102,4006.0,3846.0,107.0,102.0,102,-4.0,-4.7,correcte,false,33,81
+78029,Aubergenville,Maison,Ancien,154,117,3334.0,3201.0,89.0,93.0,117,-4.0,4.5,correcte,false,33,81
+78030,Auffargis,Maison,Ancien,51,38,3388.0,3254.0,115.0,131.0,38,-4.0,13.9,faible,true,33,81
+78152,Chavenay,Maison,Ancien,51,34,4444.0,4261.0,166.0,135.0,34,-4.1,-18.7,faible,true,36,80
+78062,Beynes,Maison,Ancien,154,122,3867.0,3704.0,91.0,90.0,122,-4.2,-1.1,correcte,false,37,79
+78440,Les Mureaux,Maison,Ancien,221,143,2903.0,2778.0,89.0,88.0,143,-4.3,-1.1,correcte,false,38,76
+78383,Maurepas,Maison,Ancien,254,174,3335.0,3191.0,102.0,104.0,174,-4.3,2.0,correcte,false,38,76
+78624,Triel-sur-Seine,Maison,Ancien,335,179,3650.0,3493.0,99.0,99.0,179,-4.3,0.0,correcte,false,38,76
+78356,Magny-les-Hameaux,Maison,Ancien,180,97,3958.0,3779.0,105.0,107.0,97,-4.5,1.9,correcte,false,41,75
+78297,Guyancourt,Maison,Ancien,167,101,4400.0,4197.0,102.0,102.0,101,-4.6,0.0,correcte,false,42,74
+78168,"Coignières",Maison,Ancien,41,31,3542.0,3373.0,97.0,91.0,31,-4.8,-6.2,faible,false,43,72
+78490,Plaisir,Maison,Ancien,339,222,3655.0,3481.0,100.0,108.0,222,-4.8,8.0,correcte,false,43,72
+78239,Follainville-Dennemont,Maison,Ancien,42,38,2840.0,2697.0,89.0,91.0,38,-5.0,2.2,faible,false,45,71
+78172,Conflans-Sainte-Honorine,Maison,Ancien,666,432,4467.0,4232.0,85.0,83.0,432,-5.3,-2.4,correcte,false,46,70
+78389,"Méré",Maison,Ancien,55,31,4290.0,4058.0,145.0,126.0,31,-5.4,-13.1,faible,true,47,68
+78217,"Épône",Maison,Ancien,165,105,3193.0,3020.0,97.0,96.0,105,-5.4,-1.0,correcte,false,47,68
+78646,Versailles,Maison,Ancien,253,170,9464.0,8939.0,120.0,121.0,170,-5.5,0.8,correcte,false,49,66
+78396,Le Mesnil-le-Roi,Maison,Ancien,93,73,6842.0,6467.0,120.0,148.0,73,-5.5,23.3,correcte,true,49,66
+78220,Les Essarts-le-Roi,Maison,Ancien,146,95,3484.0,3287.0,113.0,105.0,95,-5.7,-7.1,correcte,false,51,64
+78146,Chatou,Maison,Ancien,287,217,7484.0,7059.0,106.0,105.0,217,-5.7,-0.9,correcte,false,51,64
+78043,Bailly,Maison,Ancien,55,34,5560.0,5237.0,120.0,118.0,34,-5.8,-1.7,faible,false,53,61
+78358,Maisons-Laffitte,Maison,Ancien,255,150,8409.0,7920.0,110.0,120.0,150,-5.8,9.1,correcte,false,53,61
+78117,Buc,Maison,Ancien,51,53,5861.0,5519.0,100.0,112.0,51,-5.8,12.0,correcte,true,53,61
+78361,Mantes-la-Jolie,Maison,Ancien,224,131,3026.0,2847.0,81.0,84.0,131,-5.9,3.7,correcte,false,56,60
+78362,Mantes-la-Ville,Maison,Ancien,279,194,2667.0,2508.0,94.0,91.0,194,-6.0,-3.2,correcte,false,57,59
+78683,"Villiers-Saint-Frédéric",Maison,Ancien,80,48,3977.0,3735.0,120.0,116.0,48,-6.1,-3.3,faible,false,58,58
+78314,Issou,Maison,Ancien,97,63,2979.0,2794.0,90.0,91.0,63,-6.2,1.1,correcte,false,59,56
+78638,Vaux-sur-Seine,Maison,Ancien,139,95,3400.0,3188.0,104.0,114.0,95,-6.2,9.6,correcte,false,59,56
+78307,Hermeray,Maison,Ancien,45,30,3061.0,2869.0,120.0,121.0,30,-6.3,0.8,faible,false,61,52
+78672,Villennes-sur-Seine,Maison,Ancien,123,76,5613.0,5262.0,132.0,126.0,76,-6.3,-4.5,correcte,false,61,52
+78642,Verneuil-sur-Seine,Maison,Ancien,188,148,4082.0,3823.0,111.0,107.0,148,-6.3,-3.6,correcte,false,61,52
+78367,Mareil-Marly,Maison,Ancien,80,55,6399.0,5997.0,117.0,119.0,55,-6.3,1.7,correcte,false,61,52
+78423,Montigny-le-Bretonneux,Maison,Ancien,262,157,4638.0,4339.0,104.0,103.0,157,-6.4,-1.0,correcte,false,65,51
+78321,Jouars-Pontchartrain,Maison,Ancien,137,99,3854.0,3598.0,117.0,116.0,99,-6.6,-0.9,correcte,false,66,50
+78206,Ecquevilly,Maison,Ancien,93,68,3353.0,3129.0,91.0,91.0,68,-6.7,0.0,correcte,false,67,49
+78267,Gargenville,Maison,Ancien,191,122,3151.0,2937.0,87.0,88.0,122,-6.8,1.1,correcte,false,68,48
+78674,Villepreux,Maison,Ancien,235,140,4049.0,3766.0,89.0,90.0,140,-7.0,1.1,correcte,false,69,45
+78073,"Bois-d'Arcy",Maison,Ancien,143,87,4562.0,4244.0,99.0,97.0,87,-7.0,-2.0,correcte,false,69,45
+78224,"L'Étang-la-Ville",Maison,Ancien,95,71,5804.0,5400.0,130.0,133.0,71,-7.0,2.3,correcte,false,69,45
+78291,Guerville,Maison,Ancien,46,43,2958.0,2747.0,94.0,90.0,43,-7.1,-4.3,faible,false,72,43
+78160,Chevreuse,Maison,Ancien,96,78,4160.0,3865.0,136.0,117.0,78,-7.1,-14.0,correcte,true,72,43
+78165,Les Clayes-sous-Bois,Maison,Ancien,208,144,4120.0,3824.0,104.0,100.0,144,-7.2,-3.8,correcte,false,74,40
+78005,"Achères",Maison,Ancien,196,139,4020.0,3731.0,94.0,92.0,139,-7.2,-2.1,correcte,false,74,40
+78688,Voisins-le-Bretonneux,Maison,Ancien,205,128,4710.0,4369.0,119.0,119.0,128,-7.2,0.0,correcte,false,74,40
+78486,Le Perray-en-Yvelines,Maison,Ancien,161,98,3711.0,3440.0,95.0,100.0,98,-7.3,5.3,correcte,false,77,38
+78208,"Élancourt",Maison,Ancien,287,238,3406.0,3159.0,99.0,101.0,238,-7.3,2.0,correcte,false,77,38
+78382,Maurecourt,Maison,Ancien,80,63,4165.0,3856.0,109.0,90.0,63,-7.4,-17.4,correcte,true,79,37
+78481,Le Pecq,Maison,Ancien,112,75,6668.0,6167.0,104.0,108.0,75,-7.5,3.8,correcte,false,80,36
+78455,Noisy-le-Roi,Maison,Ancien,105,73,5574.0,5152.0,138.0,147.0,73,-7.6,6.5,correcte,false,81,35
+78265,"Garancières",Maison,Ancien,82,41,3597.0,3318.0,102.0,99.0,41,-7.8,-2.9,faible,false,82,34
+78586,Sartrouville,Maison,Ancien,601,434,5615.0,5164.0,86.0,84.0,434,-8.0,-2.3,correcte,false,83,33
+78465,Orgerus,Maison,Ancien,72,48,3321.0,3050.0,100.0,99.0,48,-8.2,-1.0,faible,false,84,32
+78545,"Saint-Cyr-l'École",Maison,Ancien,113,79,5278.0,4840.0,99.0,92.0,79,-8.3,-7.1,correcte,false,85,31
+78466,Orgeval,Maison,Ancien,202,128,4829.0,4412.0,136.0,130.0,128,-8.6,-4.4,correcte,false,86,29
+78263,Gambais,Maison,Ancien,92,55,3404.0,3110.0,125.0,122.0,55,-8.6,-2.4,correcte,false,86,29
+78431,Morainvilliers,Maison,Ancien,80,53,4088.0,3733.0,131.0,135.0,53,-8.7,3.1,correcte,false,88,27
+78401,Meulan-en-Yvelines,Maison,Ancien,100,57,2976.0,2717.0,91.0,91.0,57,-8.7,0.0,correcte,false,88,27
+78089,"Bonnières-sur-Seine",Maison,Ancien,77,56,2648.0,2413.0,85.0,93.0,56,-8.9,9.4,correcte,false,90,26
+78015,"Andrésy",Maison,Ancien,186,155,4084.0,3711.0,98.0,99.0,155,-9.1,1.0,correcte,false,91,25
+78133,Chambourcy,Maison,Ancien,71,44,5255.0,4760.0,152.0,134.0,44,-9.4,-11.8,faible,true,92,24
+78327,Juziers,Maison,Ancien,117,60,3052.0,2761.0,98.0,95.0,60,-9.5,-3.1,correcte,false,93,23
+78255,Freneuse,Maison,Ancien,86,65,2601.0,2348.0,85.0,85.0,65,-9.7,0.0,correcte,false,94,22
+78354,Magnanville,Maison,Ancien,136,99,2793.0,2505.0,93.0,93.0,99,-10.3,0.0,correcte,false,95,19
+78550,Saint-Germain-de-la-Grange,Maison,Ancien,49,37,3714.0,3330.0,113.0,115.0,37,-10.3,1.8,faible,false,95,19
+78311,Houilles,Maison,Ancien,523,330,5909.0,5300.0,84.0,85.0,330,-10.3,1.2,correcte,false,95,19
+78350,Louveciennes,Maison,Ancien,63,31,6725.0,6026.0,132.0,156.0,31,-10.4,18.2,faible,true,98,18
+78686,Viroflay,Maison,Ancien,135,96,8512.0,7598.0,107.0,102.0,96,-10.7,-4.7,correcte,false,99,17
+78057,Bennecourt,Maison,Ancien,60,33,2267.0,2023.0,88.0,90.0,33,-10.8,2.3,faible,false,100,16
+78442,"Neauphle-le-Château",Maison,Ancien,60,41,4264.0,3800.0,112.0,126.0,41,-10.9,12.5,faible,true,101,15
+78107,"Bréval",Maison,Ancien,61,43,2781.0,2476.0,102.0,101.0,43,-11.0,-1.0,faible,false,102,14
+78418,Montesson,Maison,Ancien,212,140,6000.0,5329.0,109.0,111.0,140,-11.2,1.8,correcte,false,103,13
+78049,Bazemont,Maison,Ancien,56,33,3898.0,3433.0,103.0,117.0,33,-11.9,13.6,faible,true,104,12
+78087,Bonnelles,Maison,Ancien,48,37,3425.0,3009.0,106.0,106.0,37,-12.1,0.0,faible,false,105,11
+78501,Porcheville,Maison,Ancien,72,46,3015.0,2642.0,92.0,95.0,46,-12.4,3.3,faible,false,106,10
+78575,"Saint-Rémy-lès-Chevreuse",Maison,Ancien,161,118,4576.0,4000.0,123.0,110.0,118,-12.6,-10.6,correcte,true,107,9
+78640,"Vélizy-Villacoublay",Maison,Ancien,94,63,7277.0,6347.0,89.0,91.0,63,-12.8,2.2,correcte,false,108,8
+78372,Marly-le-Roi,Maison,Ancien,114,76,6257.0,5368.0,116.0,117.0,76,-14.2,0.9,correcte,false,109,7
+78322,Jouy-en-Josas,Maison,Ancien,74,44,6496.0,5570.0,96.0,118.0,44,-14.3,22.9,faible,true,110,6
+78498,Poissy,Maison,Ancien,214,150,5256.0,4474.0,89.0,87.0,150,-14.9,-2.2,correcte,false,111,5
+78090,Bouafle,Maison,Ancien,63,39,3654.0,3099.0,95.0,104.0,39,-15.2,9.5,faible,false,112,4
+78158,Le Chesnay-Rocquencourt,Maison,Ancien,140,90,9120.0,7607.0,119.0,109.0,90,-16.6,-8.4,correcte,false,113,3
+78124,"Carrières-sur-Seine",Maison,Ancien,171,121,6500.0,5417.0,106.0,103.0,121,-16.7,-2.8,correcte,false,114,2
+78092,Bougival,Maison,Ancien,79,47,7329.0,5705.0,135.0,145.0,47,-22.2,7.4,faible,false,115,1
