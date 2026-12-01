@@ -147,6 +147,7 @@ flowchart TB
 | Règle | Ventes exclues |
 |---|---|
 | R1 Nature hors marché (échange, adjudication, terrain à bâtir…) | 1 028 |
+| R2 Ligne hors marché mêlée à une vente (règle de sécurité, D-002) | 0 |
 | R3 Pas exactement un logement (terrains, parkings, immeubles) | 28 603 |
 | R5 Surface absente | 2 |
 | R4 Prix au m² aberrant | 481 |
