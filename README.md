@@ -1,5 +1,9 @@
 # Immobilier dans les Yvelines : qui a tenu sa valeur après la hausse des taux ?
 
+Je vis dans les Yvelines, et je vois des programmes neufs sortir de terre partout. Pourtant,
+on entend que l'immobilier s'est effondré depuis la hausse des taux. J'ai voulu vérifier
+avec les données des notaires : qu'est-ce qui a vraiment baissé, et où ?
+
 > **English summary.** SQL analysis (DuckDB) of 117,635 real-estate transactions in the Yvelines
 > département (France, 2021-2025, open data "DVF"). Question: which properties and towns held
 > their value after the 2022-2023 interest-rate hike? Key findings: resale flats held up better
@@ -64,6 +68,35 @@ plus de 200 ventes par période, surface des biens vendus inchangée). Plus fort
 Louveciennes, Conflans-Sainte-Honorine, Croissy-sur-Seine (appartements) ; Bougival,
 Carrières-sur-Seine, Le Chesnay-Rocquencourt (maisons). Classement complet, avec ses alertes de
 fiabilité : [`resultats/classement_communes.csv`](resultats/classement_communes.csv).
+
+---
+
+## Ce que je pensais, et ce que les données ont dit
+
+Trois fois, j'ai cru tenir un résultat. Trois fois, une requête de plus m'a fait changer d'avis.
+
+**Les communes pas chères auraient mieux résisté.** En voyant Verneuil-sur-Seine en tête du
+classement (+ 9 %, avec des prix autour de 2 750 €/m²), j'ai pensé à un report des acheteurs
+vers les communes abordables. Puis j'ai regardé le bas du classement : Mantes-la-Jolie, encore
+moins chère, fait partie des plus fortes baisses. Un exemple ne prouve rien. J'ai donc découpé
+toutes les communes en quatre groupes de prix (`NTILE`) : ce n'est pas le bas de gamme qui a
+tenu, c'est le haut de gamme qui a décroché.
+
+**Le neuf aurait tenu ses prix.** Au niveau du département, le prix médian du neuf ne baisse
+que de 1,8 %. L'histoire était tentante : les promoteurs vendent moins, mais ne bradent pas.
+Sauf que je vois des chantiers partout dans ma commune, et qu'elle n'apparaissait nulle part
+dans l'analyse du neuf. En creusant, seules 5 communes ont assez de ventes neuves pour comparer
+avant et après, et dans les 5, la taille des logements vendus change complètement. Le chiffre
+départemental compare des programmes différents, à des endroits différents. J'ai retiré cette
+conclusion.
+
+**La construction se serait reportée vers les investisseurs.** Je me suis dit que les
+programmes vendus en bloc à des bailleurs, exclus de mon périmètre, expliquaient peut-être
+la chute. Je les ai comptés : environ 13 % des logements neufs avant la hausse des taux,
+19 % après, et ils ont chuté eux aussi (467 logements, puis 154). Pas de report, donc.
+
+Ce que j'en retiens : un résultat qui raconte une belle histoire mérite une requête de
+vérification de plus, pas de moins.
 
 ---
 
@@ -194,7 +227,8 @@ novembre 2026.
 
 - **Prix nominaux** : non corrigés de l'inflation, la baisse en euros constants est plus forte.
 - **Une commune = une voix** dans les comparaisons entre communes, quel que soit son nombre de ventes.
-- **Le neuf** n'est interprétable qu'au niveau du département : trop peu de ventes par commune.
+- **Le neuf** : seuls ses volumes sont interprétables. Son prix ne l'est ni par commune
+  ni au niveau du département (programmes différents d'une période à l'autre).
 - **Pas d'accès aux caractéristiques fines** (étage, état, DPE) : une partie des écarts entre
   communes peut venir de biens différents, malgré les alertes de surface.
 - **Piste non traitée** : l'effet d'un parking ou d'une dépendance sur le prix. Les DVF signalent
@@ -203,4 +237,13 @@ novembre 2026.
 
 ---
 
-**Auteur** : Arnaud Kamguia, Data Analyst · [LinkedIn](LIEN_A_COMPLETER)
+## Et ensuite
+
+Si je reprends ce projet, je commencerai par ma question de départ restée sans réponse :
+un parking ou une dépendance fait-il tenir la valeur d'un bien ? Ensuite, je corrigerais
+les prix de l'inflation, et je regarderais les volumes du neuf commune par commune, sans seuil,
+pour voir enfin apparaître les chantiers de ma commune.
+
+---
+
+**Auteur** : Arnaud Kamguia, Data Analyst · [LinkedIn](https://www.linkedin.com/in/a-kamguia/)
