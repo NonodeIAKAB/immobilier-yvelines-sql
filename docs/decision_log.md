@@ -168,8 +168,11 @@ dans chaque commune, est analysé surtout au niveau du département.
 **Volumes de transactions.** Comptés sur les ventes retenues et sur celles exclues par R4 ou R5 :
 ces règles écartent un prix inexploitable, pas une transaction.
 
-**Constat de marché.** Ventes d'appartements neufs − 78 % pour un prix quasi stable (− 1,8 %) :
-les promoteurs se sont ajustés par les volumes, les vendeurs particuliers par les prix.
+**Volumes du neuf.** Ventes d'appartements neufs − 78 % entre les deux périodes. Le prix médian
+départemental du neuf (− 1,8 %) n'est pas interprétable : il compare des programmes différents,
+situés dans des communes différentes (effet de composition géographique). Au seuil de 30 ventes
+par période, seules 5 communes permettent une comparaison, toutes en alerte de surface (D-012).
+L'hypothèse d'un ajustement des promoteurs par les volumes plutôt que par les prix n'est pas démontrée.
 Requête : `sql/analyses/effets_de_composition.sql` (partie 1).
 
 ## D-009 Effet de taille et fiabilité des médianes communales
@@ -235,6 +238,7 @@ son point bas en 2024 (− 37 %) et repart en 2025 (+ 17 % sur un an).
 **Conséquence pour l'analyse.** Les médianes de prix du neuf en 2025 reposent sur 163 ventes
 d'appartements et 4 ventes de maisons : on ne les interprète qu'au niveau du département,
 et pas pour les maisons (D-010).
+
 ## D-012 Communes : quelles ont le mieux tenu leur valeur ? (ancien)
 
 **Classement** (`sql/analyses/classement_communes.sql`, 184 lignes : 64 communes pour les appartements
@@ -266,4 +270,29 @@ Le quart le plus cher baisse nettement plus, mais la pente n'est pas régulière
 décrochage du haut de gamme, pas d'une relation proportionnelle. Écarts de 2 à 3 points sur 16 à
 29 communes : une tendance, pas une loi. Chaque commune compte pour une voix, quel que soit
 son nombre de ventes.
+
+## D-013 Ventes de neuf en bloc : une part minoritaire, en baisse elle aussi
+
+**Question.** Une partie de la construction neuve est vendue en bloc (un seul acte pour plusieurs
+logements) à des bailleurs ou des investisseurs. Ces ventes sont exclues par R3 (D-005). La chute
+des ventes de neuf aux particuliers n'est-elle qu'un report vers ces acheteurs ?
+
+**Mesure.** VEFA exclues par R3 parce qu'elles comportent plusieurs logements
+(`sql/analyses/neuf_en_bloc.sql`) :
+
+| Période | Ventes en bloc | Logements | Part des logements neufs vendus |
+|---|---|---|---|
+| Avant (2021-2022) | 31 | 467 | environ 13 % |
+| Transition (2023) | 13 | 173 | |
+| Après (2024-2025) | 16 | 154 | environ 19 % |
+
+Part calculée par rapport aux logements neufs vendus à l'unité et retenus (3 037 avant,
+664 après, appartements et maisons).
+
+**Lecture.** Les ventes en bloc pèsent plus après la hausse des taux, mais elles chutent elles aussi
+(− 67 % de logements). La baisse du neuf n'est pas un simple report vers les investisseurs.
+
+**Limite.** Seules les ventes en bloc qualifiées de VEFA et dont les logements sont décrits
+sont comptées ici. Les maisons construites par des particuliers sur leur propre terrain
+n'apparaissent pas comme du neuf : les DVF enregistrent la vente du terrain, pas la construction.
 
