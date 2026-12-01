@@ -134,7 +134,7 @@ sans provoquer d'erreur ; chacun est documenté dans le [journal des décisions]
 ## Pipeline
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[Fichiers DVF<br/>294 371 lignes] --> B[dvf_brut]
     B --> C[logements_par_vente<br/>locaux dédoublonnés]
     B --> D[ventes<br/>1 ligne par vente<br/>117 635]
