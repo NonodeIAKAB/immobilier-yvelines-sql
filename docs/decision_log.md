@@ -181,8 +181,11 @@ Requête : `sql/analyses/effets_de_composition.sql` (partie 2).
 
 **Décision.** Le seuil de 30 ventes par période est conservé (D-010). Le classement communal ajoute
 deux alertes :
-- `variation_surface_pct` : une variation de surface médiane de plus de 10 % signale un effet de taille ;
+- `alerte_surface` : vrai si la surface médiane varie de plus de 10 % (`variation_surface_pct`),
+  à la hausse ou à la baisse : la variation du prix au m² est alors en partie un effet de taille ;
 - `fiabilite` : « faible » si l'une des deux périodes compte moins de 50 ventes.
+
+Requête : `sql/analyses/classement_communes.sql`.
 
 Les communes ne sont pas supprimées : le lecteur voit le classement complet et sait quelles lignes
 lire avec prudence.
@@ -232,3 +235,35 @@ son point bas en 2024 (− 37 %) et repart en 2025 (+ 17 % sur un an).
 **Conséquence pour l'analyse.** Les médianes de prix du neuf en 2025 reposent sur 163 ventes
 d'appartements et 4 ventes de maisons : on ne les interprète qu'au niveau du département,
 et pas pour les maisons (D-010).
+## D-012 Communes : quelles ont le mieux tenu leur valeur ? (ancien)
+
+**Classement** (`sql/analyses/classement_communes.sql`, 184 lignes : 64 communes pour les appartements
+anciens, 115 pour les maisons anciennes, 5 pour les appartements neufs, aucune pour les maisons neuves).
+
+**Résultat solide en tête.** Verneuil-sur-Seine, appartements anciens : + 9,0 % de prix au m²,
+plus de 200 ventes dans chaque période, surface médiane identique (65 m²). Ni petit échantillon,
+ni effet de taille.
+
+**Plus fortes baisses.** Appartements anciens : Louveciennes − 15,7 % (alerte surface),
+Conflans-Sainte-Honorine − 11,7 %, Croissy-sur-Seine − 11,4 %, Mantes-la-Jolie − 11,0 %.
+Maisons anciennes : Bougival − 22,2 % (fiabilité faible), Carrières-sur-Seine − 16,7 %,
+Le Chesnay-Rocquencourt − 16,6 %.
+
+**Le neuf ne se compare pas commune par commune.** Les 5 lignes neuves ont toutes l'alerte surface
+(de − 22 % à + 36 %) : on compare des programmes différents, pas l'évolution des prix (D-008).
+
+**Le haut de gamme a décroché** (`sql/analyses/variation_par_niveau_de_prix.sql`). Communes réparties
+en quartiles de prix avant la hausse des taux (`NTILE(4)`), variation médiane par quartile :
+
+| Quartile de prix | Appartements anciens | Maisons anciennes |
+|---|---|---|
+| 1 (moins cher) | − 3,7 % | − 5,4 % |
+| 2 | − 3,7 % | − 4,3 % |
+| 3 | − 4,6 % | − 6,4 % |
+| 4 (plus cher) | − 6,3 % | − 7,6 % |
+
+Le quart le plus cher baisse nettement plus, mais la pente n'est pas régulière : on parle d'un
+décrochage du haut de gamme, pas d'une relation proportionnelle. Écarts de 2 à 3 points sur 16 à
+29 communes : une tendance, pas une loi. Chaque commune compte pour une voix, quel que soit
+son nombre de ventes.
+
