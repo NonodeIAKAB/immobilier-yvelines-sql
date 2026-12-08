@@ -1,0 +1,30 @@
+table Communes
+	lineageTag: daa02314-42b2-4d5a-812c-a90a837a5a95
+
+	column code_commune
+		dataType: string
+		lineageTag: c90a7090-ae4b-40ba-8f97-b72d3ac6ab81
+		summarizeBy: none
+		sourceColumn: code_commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_commune
+		dataType: string
+		lineageTag: a37554f5-6443-4453-beac-6b78d5edea77
+		summarizeBy: none
+		sourceColumn: nom_commune
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Communes = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "communes.parquet")),
+				  #"Type de colonne changé" = Table.TransformColumnTypes(Source, {{"code_commune", type text}})
+				in
+				    #"Type de colonne changé"
+
+	annotation PBI_ResultType = Table
+

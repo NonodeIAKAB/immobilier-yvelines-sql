@@ -1,9 +1,23 @@
-# Données DVF brutes : non publiées (voir docs/decision_log.md, D-000)
+# Données brutes DVF : jamais publiées (D-000)
 data/raw/
-# Base DuckDB locale : se reconstruit avec les scripts sql/
+
+# Base DuckDB locale
 *.duckdb
 *.duckdb.wal
-# Environnement Python local
+
+# Environnement Python
 .venv/
-# Brouillon de requêtes de vérification
+
+# Brouillons SQL
 brouillon.sql
+
+# Export pour Power BI : ventes ligne à ligne, jamais publiées (D-000)
+/export/
+
+# Power BI (format PBIP) : le cache contient les données importées,
+# les réglages locaux sont propres à chaque PC
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Fichiers Power BI binaires : ils contiennent les données
+*.pbix

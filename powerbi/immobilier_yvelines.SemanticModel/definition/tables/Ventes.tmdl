@@ -1,0 +1,95 @@
+table Ventes
+	lineageTag: 7585ddd8-6172-4cea-a4e3-2ef0b9923395
+
+	column id_mutation
+		dataType: string
+		lineageTag: ab12a69a-9d07-460b-8234-7aa675d5b5a2
+		summarizeBy: none
+		sourceColumn: id_mutation
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_vente
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 29ab1dba-00d1-4144-a597-9e60b99c03fd
+		summarizeBy: none
+		sourceColumn: date_vente
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column code_commune
+		dataType: string
+		lineageTag: dfe31cb7-9a55-417d-bc58-8b60015415cb
+		summarizeBy: none
+		sourceColumn: code_commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column motif
+		dataType: string
+		lineageTag: b6549ccd-22fd-420c-b605-37138ad318c5
+		summarizeBy: none
+		sourceColumn: motif
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_bien
+		dataType: string
+		lineageTag: 9d9d3da3-9aa9-4995-8759-824b324cd8e6
+		summarizeBy: none
+		sourceColumn: type_bien
+
+		annotation SummarizationSetBy = Automatic
+
+	column etat
+		dataType: string
+		lineageTag: a086671e-1b01-4a1c-887a-9b67867ebb2e
+		summarizeBy: none
+		sourceColumn: etat
+
+		annotation SummarizationSetBy = Automatic
+
+	column surface_habitable
+		dataType: double
+		lineageTag: 64043dd9-b0f6-445b-9c03-d37bddb94394
+		summarizeBy: sum
+		sourceColumn: surface_habitable
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix
+		dataType: double
+		lineageTag: f0c2f25e-4c3f-4659-bc90-ed9086654faa
+		summarizeBy: sum
+		sourceColumn: prix
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_m2
+		dataType: double
+		lineageTag: beea5987-f127-4c0c-af43-1afe3f411823
+		summarizeBy: sum
+		sourceColumn: prix_m2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ventes = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DossierDonnees & "ventes.parquet")),
+				  #"Type de colonne changé" = Table.TransformColumnTypes(Source, {{"date_vente", type date}, {"code_commune", type text}})
+				in
+				    #"Type de colonne changé"
+
+	annotation PBI_ResultType = Table
+

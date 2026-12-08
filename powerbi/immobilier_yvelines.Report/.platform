@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "immobilier_yvelines"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54ce9a2f-6422-446a-b6f3-b21b598bcfca"
+  }
+}
