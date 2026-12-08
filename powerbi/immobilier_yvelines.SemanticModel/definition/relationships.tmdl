@@ -2,3 +2,7 @@ relationship AutoDetected_c0c93a52-04df-45ea-8207-b9b28b86d058
 	fromColumn: Ventes.code_commune
 	toColumn: Communes.code_commune
 
+relationship 3cad2c20-d339-d1c8-fb62-aa13ab2bef6e
+	fromColumn: Ventes.date_vente
+	toColumn: Dates.Date
+

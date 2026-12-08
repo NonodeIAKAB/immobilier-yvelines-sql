@@ -11,10 +11,13 @@ table Ventes
 
 	column date_vente
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 29ab1dba-00d1-4144-a597-9e60b99c03fd
 		summarizeBy: none
 		sourceColumn: date_vente
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -22,9 +25,12 @@ table Ventes
 
 	column code_commune
 		dataType: string
+		isHidden
 		lineageTag: dfe31cb7-9a55-417d-bc58-8b60015415cb
 		summarizeBy: none
 		sourceColumn: code_commune
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

@@ -15,6 +15,7 @@ annotation PBI_ProTooling = ["DevMode"]
 
 ref table Ventes
 ref table Communes
+ref table Dates
 
 ref cultureInfo fr-FR
 

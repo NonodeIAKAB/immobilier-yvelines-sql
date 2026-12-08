@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 334,
-            "y": 34
+            "x": 0,
+            "y": 77
           },
           "nodeIndex": "Communes",
           "nodeLineageTag": "daa02314-42b2-4d5a-812c-a90a837a5a95",
@@ -23,13 +23,26 @@
         },
         {
           "location": {
-            "x": 50,
-            "y": -50
+            "x": 344,
+            "y": 251
           },
           "nodeIndex": "Ventes",
           "nodeLineageTag": "7585ddd8-6172-4cea-a4e3-2ef0b9923395",
           "size": {
-            "height": 296,
+            "height": 319,
+            "width": 189
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 747,
+            "y": 275
+          },
+          "nodeIndex": "Dates",
+          "nodeLineageTag": "a2a7df32-6ade-4481-9c91-4d997d9d4658",
+          "size": {
+            "height": 351,
             "width": 234
           },
           "zIndex": 0

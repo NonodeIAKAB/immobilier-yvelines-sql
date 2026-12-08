@@ -1,0 +1,114 @@
+table Dates
+	lineageTag: a2a7df32-6ade-4481-9c91-4d997d9d4658
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 82e0e567-f647-4c77-8c89-6be4d99164a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 1c6f2ff3-2048-49c7-ab97-ec14d4011159
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: ca3a4846-3c87-4374-9dab-ebc6f67b8edc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Année trimestre'
+		lineageTag: 33d0cbe5-02c4-4fe9-964f-214731c6b588
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année trimestre]
+		sortByColumn: 'Tri année trimestre'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tri année trimestre'
+		isHidden
+		formatString: 0
+		lineageTag: 48186815-f257-43fd-af4f-4b3fbf63396d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tri année trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: 45150f97-429d-4d93-b02d-f1902d062ace
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+		sortByColumn: 'Numéro mois'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numéro mois'
+		isHidden
+		formatString: 0
+		lineageTag: a56a55b4-02be-436a-920f-6fd2b8e96c55
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Numéro mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Période
+		lineageTag: 40dc28be-a7d3-4533-aaf2-404eda26428e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Période]
+		sortByColumn: 'Tri période'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tri période'
+		isHidden
+		formatString: 0
+		lineageTag: dd9d895b-1233-479c-b8b8-ed508286c772
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tri période]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = calculated
+		mode: import
+		source =
+				
+				VAR PremiereAnnee = YEAR ( MIN ( Ventes[date_vente] ) )
+				VAR DerniereAnnee = YEAR ( MAX ( Ventes[date_vente] ) )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( DATE ( PremiereAnnee, 1, 1 ), DATE ( DerniereAnnee, 12, 31 ) ),
+				        "Année", YEAR ( [Date] ),
+				        "Trimestre", "T" & QUARTER ( [Date] ),
+				        "Année trimestre", YEAR ( [Date] ) & " T" & QUARTER ( [Date] ),
+				        "Tri année trimestre", YEAR ( [Date] ) * 10 + QUARTER ( [Date] ),
+				        "Mois", FORMAT ( [Date], "mmm" ),
+				        "Numéro mois", MONTH ( [Date] ),
+				        "Période", SWITCH (
+				            TRUE (),
+				            YEAR ( [Date] ) <= 2022, "Avant hausse des taux",
+				            YEAR ( [Date] ) = 2023, "Transition",
+				            "Après hausse des taux"
+				        ),
+				        "Tri période", SWITCH ( TRUE (), YEAR ( [Date] ) <= 2022, 1, YEAR ( [Date] ) = 2023, 2, 3 )
+				    )
+
+	annotation PBI_Id = 37a2013be8d94c019025bfeffcf5951a
+
