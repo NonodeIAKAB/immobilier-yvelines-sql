@@ -1,0 +1,101 @@
+table _Mesures
+	lineageTag: 99739ff2-8082-43cf-b9d2-219b33c8ae46
+
+	/// Nombre de ventes retenues après nettoyage (règles R1 à R5, D-002). Sert aussi à mesurer la fiabilité des médianes.
+	measure 'Nb ventes' =
+			
+			CALCULATE ( COUNTROWS ( Ventes ), Ventes[motif] = "retenue" )
+		formatString: 0
+		displayFolder: Volumes
+		lineageTag: 1824db76-9663-4c04-b7bb-2524d2e149f6
+
+	/// Médiane du prix au m² des ventes retenues (D-002) ; vide si neuf et ancien sont mélangés (D-008).
+	/// 
+	measure 'Prix médian m²' =
+			
+			VAR NbEtats =
+			    CALCULATE ( DISTINCTCOUNT ( Ventes[etat] ), Ventes[motif] = "retenue" )
+			RETURN
+			    IF (
+			        NbEtats = 1,
+			        CALCULATE ( MEDIAN ( Ventes[prix_m2] ), Ventes[motif] = "retenue" )
+			    )
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		displayFolder: Prix
+		lineageTag: 445015b9-cd97-4537-980c-b6d4a0238f59
+
+	/// Médiane du prix de vente total des ventes retenues (D-002). Vide si neuf et ancien sont mélangés (D-008).
+	measure 'Prix médian' =
+			
+			VAR NbEtats =
+			    CALCULATE ( DISTINCTCOUNT ( Ventes[etat] ), Ventes[motif] = "retenue" )
+			RETURN
+			    IF (
+			        NbEtats = 1,
+			        CALCULATE ( MEDIAN ( Ventes[prix] ), Ventes[motif] = "retenue" )
+			    )
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		displayFolder: Prix
+		lineageTag: 06a2b10d-adc4-4add-b22f-04ab4db692e9
+
+	/// Médiane de la surface habitable des ventes retenues, en m². À surveiller : une variation de surface explique une partie des variations du prix au m² (D-009).
+	measure 'Surface médiane' =
+			
+			CALCULATE ( MEDIAN ( Ventes[surface_habitable] ), Ventes[motif] = "retenue" )
+		formatString: 0
+		displayFolder: Prix
+		lineageTag: 5b1ea564-51f4-42e0-8939-3b400adaa0cd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Niveau de confiance de la médiane selon le nombre de ventes : Fiable (50 ventes ou plus), Fiabilité faible (30 à 49), Indicatif (moins de 30). Recalculé selon les filtres (D-009, D-010).
+	measure Fiabilité =
+			
+			VAR N = [Nb ventes]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        N >= 50, "Fiable",
+			        N >= 30, "Fiabilité faible",
+			        N > 0, "Indicatif"
+			    )
+		displayFolder: Fiabilité
+		lineageTag: 975f1e01-ceeb-4f9d-a884-a341a78b381b
+
+	/// Version numérique de Fiabilité (3 = fiable, 2 = fiabilité faible, 1 = indicatif), pour la mise en forme conditionnelle et le tri.
+	measure 'Fiabilité niveau' =
+			
+			VAR N = [Nb ventes]
+			RETURN
+			    SWITCH ( TRUE (), N >= 50, 3, N >= 30, 2, N > 0, 1 )
+		formatString: 0
+		displayFolder: Fiabilité
+		lineageTag: 22d39939-460e-417d-8daa-86449f9c41e5
+
+	/// Prix médian au m² sur la même période un an plus tôt. Attention : l'année 2025 est incomplète dans les DVF, une comparaison sur l'année entière n'est pas à périmètre égal.
+	measure 'Prix médian m² N-1' =
+			
+			CALCULATE ( [Prix médian m²], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+		formatString: #,0.0\ "€";-#,0.0\ "€";#,0.0\ "€"
+		displayFolder: Évolution
+		lineageTag: 4a872b67-447b-45d2-bd4a-ee31c3b04cc4
+
+	/// Évolution du prix médian au m² par rapport à la même période un an plus tôt, en %. Vide s'il n'y a pas de vente l'année précédente.
+	measure 'Variation prix m² N-1' =
+			
+			DIVIDE ( [Prix médian m²] - [Prix médian m² N-1], [Prix médian m² N-1] )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Évolution
+		lineageTag: 017b4cdb-a8ef-4a8e-9dfa-88f3dd9dc914
+
+	partition _Mesures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Colonnes supprimées" = Table.RemoveColumns(Source,{"Colonne 1"})
+				in
+				  #"Colonnes supprimées"
+
+	annotation PBI_ResultType = Table
+

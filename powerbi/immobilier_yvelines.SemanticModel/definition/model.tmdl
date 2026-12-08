@@ -9,13 +9,14 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DossierDonnees","Ventes","Communes"]
+annotation PBI_QueryOrder = ["DossierDonnees","Ventes","Communes","_Mesures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Ventes
 ref table Communes
 ref table Dates
+ref table _Mesures
 
 ref cultureInfo fr-FR
 

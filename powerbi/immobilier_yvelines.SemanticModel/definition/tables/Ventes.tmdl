@@ -61,30 +61,30 @@ table Ventes
 	column surface_habitable
 		dataType: double
 		lineageTag: 64043dd9-b0f6-445b-9c03-d37bddb94394
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: surface_habitable
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column prix
 		dataType: double
 		lineageTag: f0c2f25e-4c3f-4659-bc90-ed9086654faa
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: prix
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column prix_m2
 		dataType: double
 		lineageTag: beea5987-f127-4c0c-af43-1afe3f411823
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: prix_m2
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
