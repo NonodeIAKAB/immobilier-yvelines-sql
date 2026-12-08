@@ -4,5 +4,37 @@
   "displayName": "Vue d'ensemble",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "885bb98f29a2abac9581",
+      "target": "0eaf7042f3df18551088",
+      "type": "DataFilter"
+    },
+    {
+      "source": "885bb98f29a2abac9581",
+      "target": "84824472f1bccdcb8a03",
+      "type": "DataFilter"
+    },
+    {
+      "source": "885bb98f29a2abac9581",
+      "target": "5d35d09043aa0bdf4df5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "885bb98f29a2abac9581",
+      "target": "8ed4be4db5109b4e73d5",
+      "type": "DataFilter"
+    },
+    {
+      "source": "885bb98f29a2abac9581",
+      "target": "04af673b99fca1d589b1",
+      "type": "DataFilter"
+    },
+    {
+      "source": "885bb98f29a2abac9581",
+      "target": "83282512b1bb84b31b7d",
+      "type": "DataFilter"
+    }
+  ]
 }

@@ -7,7 +7,7 @@
     "z": 3000,
     "height": 44,
     "width": 200,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -173,23 +173,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "05d540cb0940bcb314e6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventes"
-              }
-            },
-            "Property": "etat"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

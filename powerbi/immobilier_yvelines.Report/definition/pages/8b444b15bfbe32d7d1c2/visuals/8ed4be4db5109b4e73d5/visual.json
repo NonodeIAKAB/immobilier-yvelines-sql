@@ -4,10 +4,10 @@
   "position": {
     "x": 792,
     "y": 88,
-    "z": 4001,
+    "z": 5000,
     "height": 150,
     "width": 1112,
-    "tabOrder": 5
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -55,7 +55,7 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Évolution sur un an"
+                  "Property": "Évolution prix m² sur un an"
                 }
               },
               "queryRef": "_Mesures.Évolution sur un an",
@@ -70,7 +70,7 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Écart avec 2022"
+                  "Property": "Écart prix m² avec 2022"
                 }
               },
               "queryRef": "_Mesures.Écart avec 2022",
@@ -104,7 +104,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -152,6 +152,20 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "matchValueAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Prix médian m² 12 mois"
+          }
         }
       ],
       "accentBar": [
@@ -195,6 +209,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
@@ -261,6 +282,105 @@
             "id": "field-3127068f-3247-491f-0977-01b5cf7d94ae",
             "order": 0
           }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Fiabilité 12 mois texte"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Mesures.Prix médian m² 12 mois",
+            "id": "field-9e0c5c10-5f27-4252-7419-024a93c20d5a",
+            "order": 0
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Mesures.Évolution sur un an",
+            "id": "field-4202b943-618b-1cd7-c46e-610322159b95",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Prix 12 mois précédents texte"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Mesures.Évolution sur un an",
+            "id": "field-968911f0-73de-0c65-3141-7826f96ad686",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Prix 2022 texte"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Mesures.Écart avec 2022",
+            "id": "field-baffc770-bbd5-fd21-9579-5f9b2bd642f1",
+            "order": 0
+          }
         }
       ],
       "referenceLabelTitle": [
@@ -276,6 +396,48 @@
           },
           "selector": {
             "metadata": "_Mesures.Nb ventes 12 mois"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Prix médian m² 12 mois"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Évolution sur un an"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Écart avec 2022"
           }
         }
       ]
@@ -322,65 +484,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4a5b2790170bdded44c4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Nb ventes 12 mois"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "de3934ad699f43cdc029",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Prix médian m² 12 mois"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3c9f9a2c21ba36079908",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Évolution sur un an"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "290550a25a3aa2c78852",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Écart avec 2022"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -4,10 +4,10 @@
   "position": {
     "x": 792,
     "y": 248,
-    "z": 4003,
-    "height": 40,
+    "z": 7000,
+    "height": 90,
     "width": 1112,
-    "tabOrder": 7
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Mesures"
                     }
                   },
-                  "Property": "Avertissement neuf"
+                  "Property": "À retenir"
                 }
               },
-              "queryRef": "_Mesures.Avertissement neuf",
-              "nativeQueryRef": "Avertissement neuf"
+              "queryRef": "_Mesures.À retenir",
+              "nativeQueryRef": "À retenir"
             }
           ]
         }
@@ -176,9 +176,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8A0049'"
+                      "Value": "'#D20072'"
                     }
                   }
+                }
+              }
+            },
+            "textWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -496,23 +503,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "358ffe6be195bca745f4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Avertissement neuf"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

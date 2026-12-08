@@ -1474,7 +1474,7 @@ cultureInfo fr-FR
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Mesures",
-			          "ConceptualProperty": "Évolution sur un an"
+			          "ConceptualProperty": "Évolution prix m² sur un an"
 			        }
 			      },
 			      "State": "Generated",
@@ -1516,7 +1516,7 @@ cultureInfo fr-FR
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Mesures",
-			          "ConceptualProperty": "Écart avec 2022"
+			          "ConceptualProperty": "Écart prix m² avec 2022"
 			        }
 			      },
 			      "State": "Generated",

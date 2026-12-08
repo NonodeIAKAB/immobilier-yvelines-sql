@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "84824472f1bccdcb8a03",
   "position": {
-    "x": 792,
-    "y": 296,
-    "z": 4004,
+    "x": 792.2509811388112,
+    "y": 355.53691866484218,
+    "z": 8000,
     "height": 380,
     "width": 1112,
-    "tabOrder": 8
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -28,9 +28,25 @@
               },
               "queryRef": "Dates.Année trimestre",
               "nativeQueryRef": "Année trimestre",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dates"
+                    }
+                  },
+                  "Property": "Année"
+                }
+              },
+              "queryRef": "Dates.Année",
+              "nativeQueryRef": "Année",
               "active": true
             }
-          ]
+          ],
+          "showAll": true
         },
         "Y": {
           "projections": [
@@ -114,7 +130,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Prix médian au m² par trimestre'"
+                  "Value": "'Prix médian au m² par année'"
                 }
               }
             }
@@ -136,37 +152,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "dae74b02f6272d02c54a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dates"
-              }
-            },
-            "Property": "Année trimestre"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "06e1b20c908910d8f292",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Mesures"
-              }
-            },
-            "Property": "Prix médian m²"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
