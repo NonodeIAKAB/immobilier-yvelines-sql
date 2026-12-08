@@ -88,6 +88,26 @@ table _Mesures
 		displayFolder: Évolution
 		lineageTag: 017b4cdb-a8ef-4a8e-9dfa-88f3dd9dc914
 
+	/// Prix médian au m² de tout le département, pour la sélection en cours (type, état, période). Sert de référence à l'indice.
+	/// 
+	measure 'Prix médian m² Yvelines' =
+			
+			CALCULATE ( [Prix médian m²], REMOVEFILTERS ( Communes ) )
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		displayFolder: Prix
+		lineageTag: 24b2f30f-7831-41aa-8f00-8f8a32439cb6
+
+	/// Prix médian au m² de la commune rapporté à celui du département (100 = prix du département)
+	/// 
+	measure 'Indice prix vs Yvelines' =
+			
+			DIVIDE ( [Prix médian m²], [Prix médian m² Yvelines] ) * 100
+		formatString: 0
+		displayFolder: Évolution
+		lineageTag: d0292f31-5bff-48ba-9570-da899622b38b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
 	partition _Mesures = m
 		mode: import
 		source =

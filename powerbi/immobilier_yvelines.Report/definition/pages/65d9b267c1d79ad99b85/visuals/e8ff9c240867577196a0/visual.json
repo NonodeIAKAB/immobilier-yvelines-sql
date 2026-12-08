@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e8ff9c240867577196a0",
+  "position": {
+    "x": 16,
+    "y": 0,
+    "z": 1000,
+    "height": 192.00000000000003,
+    "width": 400,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Rapprochement avec resultats/classement_communes.csv : appartements anciens, 2021-2022. Achères, Aubergenville et Bois-d'Arcy : nombre de ventes et prix médian identiques.",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
