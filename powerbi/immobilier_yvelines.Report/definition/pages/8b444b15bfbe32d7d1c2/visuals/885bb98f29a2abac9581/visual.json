@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "885bb98f29a2abac9581",
   "position": {
-    "x": 16,
-    "y": 0,
+    "x": 10,
+    "y": 80,
     "z": 0,
-    "height": 960,
-    "width": 608,
+    "height": 900,
+    "width": 760,
     "tabOrder": 0
   },
   "visual": {
@@ -30,9 +30,6 @@
               "nativeQueryRef": "code_commune"
             }
           ]
-        },
-        "Series": {
-          "projections": []
         },
         "Tooltips": {
           "projections": [
@@ -253,6 +250,34 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Prix au m² comparé à la médiane des Yvelines (100)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
@@ -273,118 +298,8 @@
         "type": "Categorical"
       },
       {
-        "name": "c1450b859b3f838ec665",
-        "ordinal": 1,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventes"
-              }
-            },
-            "Property": "etat"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "v",
-              "Entity": "Ventes",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "v"
-                          }
-                        },
-                        "Property": "etat"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Ancien'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "448e616a5eea43dff08e",
-        "ordinal": 2,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Ventes"
-              }
-            },
-            "Property": "type_bien"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "v",
-              "Entity": "Ventes",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "v"
-                          }
-                        },
-                        "Property": "type_bien"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Appartement'"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
         "name": "042c54ca33b6ed9d8cec",
-        "ordinal": 3,
+        "ordinal": 1,
         "field": {
           "Measure": {
             "Expression": {
@@ -399,7 +314,7 @@
       },
       {
         "name": "2c931d8e14ca5c8f6765",
-        "ordinal": 4,
+        "ordinal": 2,
         "field": {
           "Measure": {
             "Expression": {
@@ -414,7 +329,7 @@
       },
       {
         "name": "e9e3a172484d40b2c27e",
-        "ordinal": 5,
+        "ordinal": 3,
         "field": {
           "Aggregation": {
             "Expression": {
@@ -435,7 +350,7 @@
       },
       {
         "name": "05113daf4ffb27bedaf8",
-        "ordinal": 6,
+        "ordinal": 4,
         "field": {
           "Measure": {
             "Expression": {
@@ -450,6 +365,7 @@
       },
       {
         "name": "4406d81f27fdc245da84",
+        "ordinal": 5,
         "field": {
           "Measure": {
             "Expression": {
@@ -464,6 +380,7 @@
       },
       {
         "name": "aa62333228bf393a96b3",
+        "ordinal": 6,
         "field": {
           "Aggregation": {
             "Expression": {

@@ -108,6 +108,103 @@ table _Mesures
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
+	measure 'Titre page' =
+			
+			VAR Etat = SELECTEDVALUE ( Ventes[etat] )
+			VAR TypeBien = SELECTEDVALUE ( Ventes[type_bien] )
+			VAR TexteEtat =
+			    SWITCH ( Etat, "Ancien", "de l'ancien", "Neuf", "du neuf", "immobilier" )
+			VAR TexteType =
+			    SWITCH ( TypeBien, "Appartement", " · appartements", "Maison", " · maisons", "" )
+			RETURN
+			    "Marché " & TexteEtat & " dans les Yvelines" & TexteType
+		displayFolder: Titre
+		lineageTag: 37ae90c8-a2b0-4834-8e01-28e2e2dc353a
+
+	measure 'Avertissement neuf' =
+			
+			IF (
+			    SELECTEDVALUE ( Ventes[etat] ) = "Neuf",
+			    "⚠ Neuf : peu de ventes, et des prix qui dépendent des programmes vendus chaque année. Comparer les années avec prudence.",
+			    ""
+			)
+		displayFolder: Titre
+		lineageTag: 674071ef-c6a3-4d0b-9b13-f9c23dc78163
+
+	measure 'Date fin données' =
+			
+			CALCULATE ( MAX ( Ventes[date_vente] ), REMOVEFILTERS () )
+		formatString: dd/mm/yyyy
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 19645818-3c42-43ec-b948-a5bd1a263459
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Nb ventes 12 mois' =
+			
+			VAR Fin = [Date fin données]
+			RETURN
+			    CALCULATE ( [Nb ventes], DATESBETWEEN ( Dates[Date], EDATE ( Fin, -12 ) + 1, Fin ) )
+		formatString: #,0
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 9de70bcd-86a7-40b4-8b64-c9292fe1643d
+
+	measure 'Prix médian m² 12 mois' =
+			
+			VAR Fin = [Date fin données]
+			RETURN
+			    CALCULATE ( [Prix médian m²], DATESBETWEEN ( Dates[Date], EDATE ( Fin, -12 ) + 1, Fin ) )
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 5b3dbc94-5f5a-4bf4-a56e-b9739ac8def8
+
+	measure 'Prix médian m² 12 mois précédents' =
+			
+			VAR Fin = [Date fin données]
+			RETURN
+			    CALCULATE (
+			        [Prix médian m²],
+			        DATESBETWEEN ( Dates[Date], EDATE ( Fin, -24 ) + 1, EDATE ( Fin, -12 ) )
+			    )
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Indicateurs 12 mois
+		lineageTag: c31e1a58-5d0e-48f6-838e-80df00cffa2b
+
+	measure 'Évolution sur un an' =
+			
+			DIVIDE (
+			    [Prix médian m² 12 mois] - [Prix médian m² 12 mois précédents],
+			    [Prix médian m² 12 mois précédents]
+			)
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Indicateurs 12 mois
+		lineageTag: bb55d20f-fc2e-489d-a93a-4ca3805f280f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Prix médian m² 2022' =
+			
+			CALCULATE ( [Prix médian m²], Dates[Année] = 2022 )
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		displayFolder: Indicateurs 12 mois
+		lineageTag: ecafa019-3372-4942-9b6e-a00597e8bff9
+
+	measure 'Écart avec 2022' =
+			
+			DIVIDE ( [Prix médian m² 12 mois] - [Prix médian m² 2022], [Prix médian m² 2022] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 8d0dd77d-eddd-4e15-9ba8-ef75d1eb09fe
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Mention source' =
+			
+			"Source : DVF (données publiques) · ventes jusqu'au "
+			    & FORMAT ( [Date fin données], "dd/mm/yyyy" )
+		displayFolder: Indicateurs 12 mois
+		lineageTag: c602687a-d224-4cfb-bd46-70f140ef1aab
+
 	partition _Mesures = m
 		mode: import
 		source =
