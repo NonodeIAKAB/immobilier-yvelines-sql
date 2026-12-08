@@ -59,7 +59,8 @@
                 }
               },
               "queryRef": "_Mesures.Évolution sur un an",
-              "nativeQueryRef": "Évolution sur un an"
+              "nativeQueryRef": "Prix au m² : évolution sur un an",
+              "displayName": "Prix au m² : évolution sur un an"
             },
             {
               "field": {
@@ -73,7 +74,8 @@
                 }
               },
               "queryRef": "_Mesures.Écart avec 2022",
-              "nativeQueryRef": "Écart avec 2022"
+              "nativeQueryRef": "Prix au m² : écart avec 2022",
+              "displayName": "Prix au m² : écart avec 2022"
             }
           ]
         }
@@ -199,6 +201,81 @@
           },
           "selector": {
             "metadata": "_Mesures.Prix médian m² 12 mois"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Nb ventes 12 mois"
+          }
+        }
+      ],
+      "referenceLabel": [
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Mesures.Nb ventes 12 mois",
+            "id": "field-36389c26-65bb-283d-f1e7-940f5ee0e056",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Évolution ventes texte"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "_Mesures.Nb ventes 12 mois",
+            "id": "field-3127068f-3247-491f-0977-01b5cf7d94ae",
+            "order": 0
+          }
+        }
+      ],
+      "referenceLabelTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Mesures.Nb ventes 12 mois"
           }
         }
       ]

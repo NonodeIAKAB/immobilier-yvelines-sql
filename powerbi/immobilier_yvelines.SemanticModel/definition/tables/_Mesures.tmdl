@@ -5,7 +5,7 @@ table _Mesures
 	measure 'Nb ventes' =
 			
 			CALCULATE ( COUNTROWS ( Ventes ), Ventes[motif] = "retenue" )
-		formatString: 0
+		formatString: #,0
 		displayFolder: Volumes
 		lineageTag: 1824db76-9663-4c04-b7bb-2524d2e149f6
 
@@ -204,6 +204,39 @@ table _Mesures
 			    & FORMAT ( [Date fin données], "dd/mm/yyyy" )
 		displayFolder: Indicateurs 12 mois
 		lineageTag: c602687a-d224-4cfb-bd46-70f140ef1aab
+
+	measure 'Nb ventes 12 mois précédents' =
+			
+			VAR Fin = [Date fin données]
+			RETURN
+			    CALCULATE (
+			        [Nb ventes],
+			        DATESBETWEEN ( Dates[Date], EDATE ( Fin, -24 ) + 1, EDATE ( Fin, -12 ) )
+			    )
+		formatString: #,0
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 36d48daf-05c2-4d7e-9a7d-6e7034743341
+
+	/// Évolution ventes sur un an
+	measure 'Évolution ventes sur un an' =
+			
+			DIVIDE ( [Nb ventes 12 mois] - [Nb ventes 12 mois précédents], [Nb ventes 12 mois précédents] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 5ae592f6-4f02-4f25-a4ff-b09d58502f80
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Évolution ventes texte' =
+			
+			VAR Evol = [Évolution ventes sur un an]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Evol ),
+			        FORMAT ( Evol, "+0.0 %;-0.0 %;0.0 %" ) & " sur un an"
+			    )
+		displayFolder: Indicateurs 12 mois
+		lineageTag: 71fac5e1-c652-4e3d-b6ac-56234575284f
 
 	partition _Mesures = m
 		mode: import

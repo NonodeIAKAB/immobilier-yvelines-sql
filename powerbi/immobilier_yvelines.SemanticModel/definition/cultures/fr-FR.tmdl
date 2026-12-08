@@ -1483,6 +1483,16 @@ cultureInfo fr-FR
 			          "évolution sur un an": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Prix au m² : évolution sur un an": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1514,6 +1524,16 @@ cultureInfo fr-FR
 			        {
 			          "écart avec 2022": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prix au m² : écart avec 2022": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
