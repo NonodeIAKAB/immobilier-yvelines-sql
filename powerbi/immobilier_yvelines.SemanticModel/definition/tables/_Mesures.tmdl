@@ -838,25 +838,14 @@ table _Mesures
 			VAR Periode =
 			    DATESBETWEEN ( Dates[Date], EDATE ( Fin, -24 ) + 1, Fin )
 			VAR Total =
-			    CALCULATE (
-			        COUNTROWS ( Ventes ),
-			        Periode,
-			        REMOVEFILTERS ( Ventes[etat] ),
-			        REMOVEFILTERS ( Ventes[type_bien] )
-			    )
+			    CALCULATE ( COUNTROWS ( Ventes ), Periode, REMOVEFILTERS ( Ventes[etat] ), REMOVEFILTERS ( Ventes[type_bien] ) )
 			VAR Exclues =
-			    CALCULATE (
-			        COUNTROWS ( Ventes ),
-			        Periode,
-			        Ventes[motif] <> "retenue",
-			        REMOVEFILTERS ( Ventes[etat] ),
-			        REMOVEFILTERS ( Ventes[type_bien] )
-			    )
+			    CALCULATE ( COUNTROWS ( Ventes ), Periode, Ventes[motif] <> "retenue", REMOVEFILTERS ( Ventes[etat] ), REMOVEFILTERS ( Ventes[type_bien] ) )
 			RETURN
 			    "Ventes DVF des 24 derniers mois. "
 			        & FORMAT ( Exclues, "#,##0" ) & " mutations sur " & FORMAT ( Total, "#,##0" )
-			        & " (" & FORMAT ( DIVIDE ( Exclues, Total ), "0 %" ) & ") sont écartées, notamment les ventes de plusieurs biens, "
-			        & "les biens sans surface et les prix au m² aberrants (règles complètes dans le README). "
+			        & " (" & FORMAT ( DIVIDE ( Exclues, Total ), "0 %" ) & ") sont écartées, notamment les terrains, parkings et locaux vendus seuls, "
+			        & "les ventes de plusieurs logements, les échanges et les prix au m² aberrants (règles complètes dans le README). "
 			        & "Frais d'acquisition estimés : " & FORMAT ( [Taux frais ancien], "0.0 %" ) & " dans l'ancien, "
 			        & FORMAT ( [Taux frais neuf], "0.0 %" ) & " dans le neuf (source : notaires.fr). "
 			        & "Comparaison fiable : au moins 10 ventes neuves et 30 anciennes dans la commune."

@@ -20,21 +20,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "Drillthrough"
-      },
-      {
-        "name": "c35ef0a3f81682e55f8d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Communes"
-              }
-            },
-            "Property": "code_commune"
-          }
-        },
-        "type": "Categorical",
         "filter": {
           "Version": 2,
           "From": [
@@ -56,7 +41,7 @@
                             "Source": "c"
                           }
                         },
-                        "Property": "code_commune"
+                        "Property": "nom_commune"
                       }
                     }
                   ],
@@ -64,7 +49,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'78545'"
+                          "Value": "'Plaisir'"
                         }
                       }
                     ]
@@ -74,6 +59,21 @@
             }
           ]
         },
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "c35ef0a3f81682e55f8d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Communes"
+              }
+            },
+            "Property": "code_commune"
+          }
+        },
+        "type": "Categorical",
         "howCreated": "Drillthrough"
       }
     ]

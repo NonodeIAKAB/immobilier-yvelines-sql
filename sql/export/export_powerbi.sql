@@ -12,7 +12,7 @@ COPY (
 -- Communes : un nom par code INSEE (259 lignes)
 -- MODE et non MIN : certaines mutations DVF couvrent plusieurs communes, et une
 -- même commune peut porter ponctuellement le nom d'une voisine. On retient le
--- nom le plus fréquent pour chaque code (voir décision D-0xx).
+-- nom le plus fréquent pour chaque code (voir décision D-014).
 COPY (
     SELECT code_commune, MODE(nom_commune) AS nom_commune
     FROM ventes
