@@ -172,6 +172,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "etat",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
   }
 }

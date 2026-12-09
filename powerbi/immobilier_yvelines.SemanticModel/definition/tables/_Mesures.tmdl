@@ -361,6 +361,132 @@ table _Mesures
 		displayFolder: Affichage
 		lineageTag: d19a5c9f-9420-43f1-95e3-a4b52f04a819
 
+	measure 'Prix médian m² 24 mois' =
+			
+			VAR Fin = [Date fin données]
+			RETURN
+			    CALCULATE ( [Prix médian m²], DATESBETWEEN ( Dates[Date], EDATE ( Fin, -24 ) + 1, Fin ) )
+		formatString: #,##0 €
+		displayFolder: Budget
+		lineageTag: 1538025e-cf59-4d62-8059-74aef6febba0
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Nb ventes 24 mois' =
+			
+			VAR Fin = [Date fin données]
+			RETURN
+			    CALCULATE ( [Nb ventes], DATESBETWEEN ( Dates[Date], EDATE ( Fin, -24 ) + 1, Fin ) )
+		formatString: 0
+		displayFolder: Budget
+		lineageTag: e18df596-b3cd-4d2d-a32d-bbe347171a6e
+
+	measure 'Budget au m²' =
+			
+			DIVIDE ( [Valeur Budget], [Valeur Surface] )
+		formatString: #,##0 €
+		displayFolder: Budget
+		lineageTag: 65226f82-1b90-433a-9057-88b69a18596d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Prix estimé' =
+			
+			VAR PrixM2 = [Prix médian m² 24 mois]
+			RETURN
+			    IF ( NOT ISBLANK ( PrixM2 ), PrixM2 * [Valeur Surface] )
+		formatString: #,##0 €
+		displayFolder: Budget
+		lineageTag: 040bb357-2112-452f-97dd-6748558fef93
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Écart au budget' =
+			
+			VAR Prix = [Prix estimé]
+			RETURN
+			    IF ( NOT ISBLANK ( Prix ), [Valeur Budget] - Prix )
+		formatString: +#,##0 €;-#,##0 €;0 €
+		displayFolder: Budget
+		lineageTag: ed87199b-b5f3-4c43-9c86-d7af342b5514
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Dans le budget' =
+			
+			VAR Prix = [Prix estimé]
+			RETURN
+			    IF ( NOT ISBLANK ( Prix ), IF ( Prix <= [Valeur Budget], 1, 0 ) )
+		formatString: 0
+		displayFolder: Budget
+		lineageTag: f74e60d5-a702-461f-a056-91bb2ce40962
+
+	measure 'Communes accessibles texte' =
+			
+			VAR Accessibles =
+			    SUMX ( VALUES ( Communes[code_commune] ), [Dans le budget] )
+			VAR AvecVentes =
+			    COUNTROWS (
+			        FILTER ( VALUES ( Communes[code_commune] ), NOT ISBLANK ( [Prix estimé] ) )
+			    )
+			RETURN
+			    FORMAT ( Accessibles, "0" ) & " sur " & FORMAT ( AvecVentes, "0" )
+		displayFolder: Budget
+		lineageTag: 11ed97bb-296b-4b78-a714-803ca78f76c8
+
+	measure 'Fiabilité 24 mois' =
+			
+			VAR N = [Nb ventes 24 mois]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( N ), BLANK (),
+			        N >= 50, "Fiable",
+			        N >= 30, "Fiabilité faible",
+			        "Indicatif"
+			    )
+		displayFolder: Budget
+		lineageTag: 7c78acfa-e861-48d4-8763-e659d4d804e8
+
+	measure 'Score classement' =
+			
+			VAR Prix = [Prix estimé]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Prix ), BLANK (),
+			        [Dans le budget] = 1, Prix,
+			        - Prix
+			    )
+		displayFolder: Budget
+		lineageTag: 07d68352-8521-46e8-9a91-498ab176462c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Rang =
+			
+			IF (
+			    NOT ISBLANK ( [Prix estimé] ),
+			    RANKX (
+			        FILTER ( ALL ( Communes ), NOT ISBLANK ( [Prix estimé] ) ),
+			        [Score classement],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: Budget
+		lineageTag: 096022b5-657b-40b7-935f-815db8b03713
+
+	measure 'Sous-titre classement' =
+			
+			"Prix pour votre surface = prix médian au m² de la commune (24 mois) × "
+			    & FORMAT ( [Valeur Surface], "0" )
+			    & " m². En tête : les communes les plus chères encore accessibles. Les communes sans vente sur 24 mois ne sont pas classées."
+		displayFolder: Affichage
+		lineageTag: af0a4c4f-5555-443d-a4cc-5c40f5d8827c
+
 	partition _Mesures = m
 		mode: import
 		source =

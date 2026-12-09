@@ -67,7 +67,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Appartement'"
+                                "Value": "'Maison'"
                               }
                             }
                           ]
@@ -437,6 +437,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "type_bien",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   },

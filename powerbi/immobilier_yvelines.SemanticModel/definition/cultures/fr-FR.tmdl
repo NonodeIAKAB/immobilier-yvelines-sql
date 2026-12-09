@@ -859,6 +859,16 @@ cultureInfo fr-FR
 			            },
 			            "Weight": 0.485
 			          }
+			        },
+			        {
+			          "Commune": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1380,6 +1390,12 @@ cultureInfo fr-FR
 			          }
 			        },
 			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
 			          "moment fin donnée": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -1470,7 +1486,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "entity__mesure.évolution_sur_un_an": {
+			    "entity__mesure.évolution_prix_m_sur_un_an": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Mesures",
@@ -1480,7 +1496,7 @@ cultureInfo fr-FR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "évolution sur un an": {
+			          "évolution prix m² sur un an": {
 			            "State": "Generated"
 			          }
 			        },
@@ -1512,7 +1528,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "entity__mesure.écart_avec_2022": {
+			    "entity__mesure.écart_prix_m_avec_2022": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "_Mesures",
@@ -1522,7 +1538,7 @@ cultureInfo fr-FR
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "écart avec 2022": {
+			          "écart prix m² avec 2022": {
 			            "State": "Generated"
 			          }
 			        },
@@ -1659,55 +1675,979 @@ cultureInfo fr-FR
 			          }
 			        }
 			      ]
-			    }
-			  },
-			  "Relationships": {
-			    "vente_has_date": {
-			      "Binding": {
-			        "ConceptualEntity": "Ventes"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "vente": {
-			          "Target": {
-			            "Entity": "vente"
-			          }
-			        },
-			        "date": {
-			          "Target": {
-			            "Entity": "date"
-			          }
+			    },
+			    "entity__mesure.nb_ventes_12_mois_précédents": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb ventes 12 mois précédents"
 			        }
 			      },
-			      "Phrasings": [
+			      "State": "Generated",
+			      "Terms": [
 			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "vente"
-			            },
-			            "Object": {
-			              "Role": "date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "ventes_have_dates"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "date"
-			            },
-			            "Object": {
-			              "Role": "vente"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "dates_have_ventes"
+			          "nb ventes 12 mois précédents": {
+			            "State": "Generated"
+			          }
 			        }
 			      ]
 			    },
+			    "entity__mesure.évolution_ventes_sur_un_an": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Évolution ventes sur un an"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "évolution ventes sur un an": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.évolution_ventes_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Évolution ventes texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "évolution ventes texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_ventes_2022": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb ventes 2022"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb ventes 2022": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.écart_ventes_avec_2022": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Écart ventes avec 2022"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "écart ventes avec 2022": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.à_retenir": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "À retenir"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "à retenir": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.fiabilité_12_mois_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Fiabilité 12 mois texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fiabilité 12 mois texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_12_mois_précédents_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix 12 mois précédents texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix 12 mois précédents texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_2022_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix 2022 texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix 2022 texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_médian_m_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian m² 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian m² 24 mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prix médian des Yvelines (24 mois)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Prix médian au m² (24 mois)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Prix au m²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_ventes_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb ventes 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb ventes 24 mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Ventes (24 mois)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.budget_au_m": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Budget au m²"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget au m²": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "account au m²": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "cost au m²": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "finance au m²": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "Votre budget au m²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_estimé": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix estimé"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix estimé": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prix pour votre surface": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.écart_au_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Écart au budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "écart au budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "écart au account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "écart au cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "écart au finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "Écart avec votre budget": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.dans_le_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Dans le budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "dans le budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dan le account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "dan le cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "dan le finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.communes_accessibles_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Communes accessibles texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "communes accessibles texte": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Communes accessibles": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.fiabilité_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Fiabilité 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fiabilité 24 mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Fiabilité": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget": {
+			            "State": "Generated",
+			            "Weight": 0.87
+			          }
+			        },
+			        {
+			          "account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "budget.budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Budget",
+			          "ConceptualProperty": "Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        },
+			        {
+			          "finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "budget.valeur_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Budget",
+			          "ConceptualProperty": "Valeur Budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valeur budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "valeur account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "valeur cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "valeur finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "surface": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Surface"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "surface": {
+			            "State": "Generated",
+			            "Weight": 0.87
+			          }
+			        },
+			        {
+			          "shallow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "external": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "exterior": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "outward": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "seeming": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "facade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "façade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "shell": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "side": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "outside": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "surface.surface": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Surface",
+			          "ConceptualProperty": "Surface"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "surface": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "shallow": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "external": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "exterior": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "outward": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "seeming": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "facade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "façade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.466
+			          }
+			        },
+			        {
+			          "shell": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "side": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "outside": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "surface.valeur_surface": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Surface",
+			          "ConceptualProperty": "Valeur Surface"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valeur surface": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "valeur facade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "valeur façade": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "valeur exterior": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "valeur shell": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "valeur side": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "valeur top": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "valeur outside": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "valeur plane": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        },
+			        {
+			          "valeur face": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.461
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.score_classement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Score classement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "score classement": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.rang": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Rang"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rang": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "#": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
 			    "vente_has_commune": {
 			      "Binding": {
 			        "ConceptualEntity": "Ventes"
@@ -1754,6 +2694,1188 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
+			    "entity__mesure_has_rang": {
+			      "Binding": {
+			        "ConceptualEntity": "_Mesures"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__mesure": {
+			          "Target": {
+			            "Entity": "entity__mesure"
+			          }
+			        },
+			        "entity__mesure.rang": {
+			          "Target": {
+			            "Entity": "entity__mesure.rang"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__mesure"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.rang"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_mesures_have_rang"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_score_classement": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.score_classement": {
+			          "Target": {
+			            "Entity": "entity__mesure.score_classement"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.score_classement"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_score_classement"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_score_classement": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.score_classement": {
+			          "Target": {
+			            "Entity": "entity__mesure.score_classement"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.score_classement"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_score_classement"
+			        }
+			      ]
+			    },
+			    "budget_has_entity__mesure_score_classement": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "entity__mesure.score_classement": {
+			          "Target": {
+			            "Entity": "entity__mesure.score_classement"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.score_classement"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_score_classement"
+			        }
+			      ]
+			    },
+			    "surface_has_valeur_surface": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "surface.valeur_surface": {
+			          "Target": {
+			            "Entity": "surface.valeur_surface"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "surface.valeur_surface"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_valeur_surface"
+			        }
+			      ]
+			    },
+			    "surface_has_surface": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "surface.surface": {
+			          "Target": {
+			            "Entity": "surface.surface"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "surface.surface"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_surfaces"
+			        }
+			      ]
+			    },
+			    "budget_has_valeur_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "budget.valeur_budget": {
+			          "Target": {
+			            "Entity": "budget.valeur_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "budget.valeur_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_valeur_budget"
+			        }
+			      ]
+			    },
+			    "budget_has_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "budget.budget": {
+			          "Target": {
+			            "Entity": "budget.budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "budget.budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_budgets"
+			        },
+			        {
+			          "Adjective": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Adjectives": [
+			              {
+			                "expensive": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Antonyms": [
+			              {
+			                "cheap": {
+			                  "State": "Generated"
+			                }
+			              }
+			            ],
+			            "Measurement": {
+			              "Role": "budget.budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budget_indicates_how_expensive_budgets_are"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_fiabilité_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.fiabilité_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.fiabilité_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.fiabilité_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_fiabilité_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_communes_accessibles_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.communes_accessibles_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_accessibles_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_accessibles_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_communes_accessibles_texte"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_communes_accessibles_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.communes_accessibles_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_accessibles_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_accessibles_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_communes_accessibles_texte"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_communes_accessibles_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.communes_accessibles_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_accessibles_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_accessibles_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_communes_accessibles_texte"
+			        }
+			      ]
+			    },
+			    "budget_has_entity__mesure_communes_accessibles_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "entity__mesure.communes_accessibles_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_accessibles_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_accessibles_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_communes_accessibles_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_dans_le_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.dans_le_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.dans_le_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.dans_le_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_dans_le_budget"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_dans_le_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.dans_le_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.dans_le_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.dans_le_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_dans_le_budget"
+			        }
+			      ]
+			    },
+			    "budget_has_entity__mesure_dans_le_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "entity__mesure.dans_le_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.dans_le_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.dans_le_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_dans_le_budget"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_écart_au_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.écart_au_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_au_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_au_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_écart_au_budget"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_écart_au_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.écart_au_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_au_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_au_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_écart_au_budget"
+			        }
+			      ]
+			    },
+			    "budget_has_entity__mesure_écart_au_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "entity__mesure.écart_au_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_au_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_au_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_écart_au_budget"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_estimé": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_estimé": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_estimé"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_estimé"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_estimé"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_prix_estimé": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.prix_estimé": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_estimé"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_estimé"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_prix_estimé"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_budget_au_m": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.budget_au_m": {
+			          "Target": {
+			            "Entity": "entity__mesure.budget_au_m"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.budget_au_m"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_budget_au_m"
+			        }
+			      ]
+			    },
+			    "budget_has_entity__mesure_budget_au_m": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "entity__mesure.budget_au_m": {
+			          "Target": {
+			            "Entity": "entity__mesure.budget_au_m"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.budget_au_m"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_budget_au_m"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_nb_ventes_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.nb_ventes_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_ventes_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_ventes_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_nb_ventes_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_médian_m_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_médian_m_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian_m_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian_m_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_médian_m_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_2022_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_2022_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_2022_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_2022_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_2022_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_12_mois_précédents_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_12_mois_précédents_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_12_mois_précédents_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_12_mois_précédents_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_12_mois_précédents_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_fiabilité_12_mois_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.fiabilité_12_mois_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.fiabilité_12_mois_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.fiabilité_12_mois_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_fiabilité_12_mois_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_à_retenir": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.à_retenir": {
+			          "Target": {
+			            "Entity": "entity__mesure.à_retenir"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.à_retenir"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_à_retenir"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_à_retenir": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.à_retenir": {
+			          "Target": {
+			            "Entity": "entity__mesure.à_retenir"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.à_retenir"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_à_retenir"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_écart_ventes_avec_2022": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.écart_ventes_avec_2022": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_ventes_avec_2022"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_ventes_avec_2022"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_écart_ventes_avec_2022"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_nb_ventes_2022": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.nb_ventes_2022": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_ventes_2022"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_ventes_2022"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_nb_ventes_2022"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_évolution_ventes_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.évolution_ventes_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.évolution_ventes_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.évolution_ventes_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_évolution_ventes_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_évolution_ventes_sur_un_an": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.évolution_ventes_sur_un_an": {
+			          "Target": {
+			            "Entity": "entity__mesure.évolution_ventes_sur_un_an"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.évolution_ventes_sur_un_an"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_évolution_ventes_sur_un_an"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_nb_ventes_12_mois_précédents": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.nb_ventes_12_mois_précédents": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_ventes_12_mois_précédents"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_ventes_12_mois_précédents"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_nb_ventes_12_mois_précédents"
+			        }
+			      ]
+			    },
 			    "vente_has_entity__mesure_mention_source": {
 			      "Binding": {
 			        "ConceptualEntity": "Ventes"
@@ -1787,7 +3909,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "vente_has_entity__mesure_écart_avec_2022": {
+			    "vente_has_entity__mesure_écart_prix_m_avec_2022": {
 			      "Binding": {
 			        "ConceptualEntity": "Ventes"
 			      },
@@ -1798,9 +3920,9 @@ cultureInfo fr-FR
 			            "Entity": "vente"
 			          }
 			        },
-			        "entity__mesure.écart_avec_2022": {
+			        "entity__mesure.écart_prix_m_avec_2022": {
 			          "Target": {
-			            "Entity": "entity__mesure.écart_avec_2022"
+			            "Entity": "entity__mesure.écart_prix_m_avec_2022"
 			          }
 			        }
 			      },
@@ -1811,12 +3933,12 @@ cultureInfo fr-FR
 			              "Role": "vente"
 			            },
 			            "Object": {
-			              "Role": "entity__mesure.écart_avec_2022"
+			              "Role": "entity__mesure.écart_prix_m_avec_2022"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "ventes_have_écart_avec_2022"
+			          "ID": "ventes_have_écart_prix_m_avec_2022"
 			        }
 			      ]
 			    },
@@ -1853,7 +3975,7 @@ cultureInfo fr-FR
 			        }
 			      ]
 			    },
-			    "vente_has_entity__mesure_évolution_sur_un_an": {
+			    "vente_has_entity__mesure_évolution_prix_m_sur_un_an": {
 			      "Binding": {
 			        "ConceptualEntity": "Ventes"
 			      },
@@ -1864,9 +3986,9 @@ cultureInfo fr-FR
 			            "Entity": "vente"
 			          }
 			        },
-			        "entity__mesure.évolution_sur_un_an": {
+			        "entity__mesure.évolution_prix_m_sur_un_an": {
 			          "Target": {
-			            "Entity": "entity__mesure.évolution_sur_un_an"
+			            "Entity": "entity__mesure.évolution_prix_m_sur_un_an"
 			          }
 			        }
 			      },
@@ -1877,12 +3999,12 @@ cultureInfo fr-FR
 			              "Role": "vente"
 			            },
 			            "Object": {
-			              "Role": "entity__mesure.évolution_sur_un_an"
+			              "Role": "entity__mesure.évolution_prix_m_sur_un_an"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "ventes_have_évolution_sur_un_an"
+			          "ID": "ventes_have_évolution_prix_m_sur_un_an"
 			        }
 			      ]
 			    },
@@ -2081,6 +4203,39 @@ cultureInfo fr-FR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "ventes_have_titre_page"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_titre_page": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.titre_page": {
+			          "Target": {
+			            "Entity": "entity__mesure.titre_page"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.titre_page"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_titre_page"
 			        }
 			      ]
 			    },
@@ -2906,6 +5061,52 @@ cultureInfo fr-FR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "ventes_have_id_mutations"
+			        }
+			      ]
+			    },
+			    "vente_has_date": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "date": {
+			          "Target": {
+			            "Entity": "date"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "date"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_dates"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "date"
+			            },
+			            "Object": {
+			              "Role": "vente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "dates_have_ventes"
 			        }
 			      ]
 			    }

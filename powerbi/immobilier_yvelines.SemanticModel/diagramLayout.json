@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 115.5
+            "y": 259.875
           },
           "nodeIndex": "Communes",
           "nodeLineageTag": "daa02314-42b2-4d5a-812c-a90a837a5a95",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 344,
-            "y": 289.5
+            "y": 433.875
           },
           "nodeIndex": "Ventes",
           "nodeLineageTag": "7585ddd8-6172-4cea-a4e3-2ef0b9923395",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 747,
-            "y": 313.5
+            "y": 457.875
           },
           "nodeIndex": "Dates",
           "nodeLineageTag": "a2a7df32-6ade-4481-9c91-4d997d9d4658",
@@ -50,12 +50,38 @@
         {
           "location": {
             "x": 1031,
-            "y": 261
+            "y": 405.375
           },
           "nodeIndex": "_Mesures",
           "nodeLineageTag": "99739ff2-8082-43cf-b9d2-219b33c8ae46",
           "size": {
             "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1315,
+            "y": 306.875
+          },
+          "nodeIndex": "Budget",
+          "nodeLineageTag": "7070df22-a3c9-47cf-bd48-a5ca59d1ceb5",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1599,
+            "y": 249.125
+          },
+          "nodeIndex": "Surface",
+          "nodeLineageTag": "2a3528d0-7eab-4f75-b118-fd2b8d04529e",
+          "size": {
+            "height": 224,
             "width": 234
           },
           "zIndex": 0

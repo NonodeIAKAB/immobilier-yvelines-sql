@@ -17,6 +17,8 @@ ref table Ventes
 ref table Communes
 ref table Dates
 ref table _Mesures
+ref table Budget
+ref table Surface
 
 ref cultureInfo fr-FR
 
