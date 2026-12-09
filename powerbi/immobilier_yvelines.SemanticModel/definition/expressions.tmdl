@@ -1,9 +1,0 @@
-expression DossierDonnees =
-		let
-		    Source = "D:\Portofolio\sql\immobilier-yvelines-sql\export\" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
-		in
-		    Source
-	lineageTag: 2e02ac9c-05fe-43ae-9c99-e58e7a3bb5fc
-
-	annotation PBI_ResultType = Text
-
