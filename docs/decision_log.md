@@ -310,3 +310,96 @@ le nom d'une voisine. `MIN` retient le premier nom alphabétique, pas le plus fr
 **Contrôle.** `sql/controle/controle_noms_communes.sql` renvoie 0 ligne.
 Les indicateurs n'étaient pas faussés (calculés par code) ; seuls les libellés l'étaient.
 
+
+---
+
+# Rapport Power BI
+
+Les décisions qui suivent concernent le rapport `powerbi/immobilier_yvelines.pbip`. Le rapport
+réutilise les règles R1 à R5 (D-002) : il ne calcule rien sur les ventes dont le motif n'est pas
+`retenue`, sauf pour compter les ventes écartées dans les notes de méthode.
+
+## D-015 Modèle : les ventes une par une, pas des agrégats
+
+**Constat.** Une médiane ne s'additionne pas : la médiane d'un département n'est pas la moyenne
+des médianes de ses communes. Un rapport filtrable par commune, type de bien, état et période
+doit recalculer chaque médiane à partir des ventes.
+
+**Décision.** L'export (`sql/export/export_powerbi.sql`) produit deux fichiers Parquet :
+les ventes (117 635 lignes, avec leur motif) et les communes (259 lignes). Le modèle est en étoile :
+`Ventes` au centre, `Communes` et une table `Dates` calculée en DAX autour. Ces fichiers contiennent
+des ventes ligne à ligne : ils restent en local, comme le cache du rapport (D-000).
+
+**Contrôle.** Les indicateurs du rapport sont rapprochés des requêtes SQL :
+page cachée « Contrôle SQL » et `sql/controle/controle_kpi_powerbi.sql`
+(appartements anciens 2025 : 8 110 ventes, 3 938 €/m², identiques dans les deux outils).
+
+## D-016 Périodes des indicateurs : 12 et 24 mois glissants
+
+**Décision.**
+- Vue d'ensemble et fiche commune : les 12 derniers mois de données, comparés aux 12 mois
+  précédents et à l'année 2022 (pic des prix). Les données s'arrêtant au 31/12/2025, la fenêtre
+  correspond à l'année 2025.
+- Pages Communes et Neuf ou ancien : les 24 derniers mois. Sur 12 mois, trop de petites communes
+  n'ont aucune vente, et le neuf est trop rare pour une comparaison par commune.
+
+**Fiabilité.** Les seuils de D-009 et D-010 sont repris, calculés sur la même période que
+l'indicateur qu'ils accompagnent : au moins 50 ventes « fiable », 30 à 49 « fiabilité faible »,
+moins de 30 « indicatif ». Aucune commune n'est retirée : les lignes peu fiables sont grisées
+ou signalées.
+
+**Garde D-008 dans le modèle.** La mesure de prix médian renvoie un résultat vide si les ventes
+filtrées mélangent neuf et ancien. Les segments Ancien / Neuf sont en sélection unique forcée.
+
+## D-017 Neuf ou ancien : surcoût à commune égale, frais d'acquisition inclus
+
+**Question.** Ce n'est pas la question de D-008 (évolution du neuf entre deux périodes), mais
+une comparaison de niveaux sur une même période : dans une commune, combien coûte le neuf par
+rapport à l'ancien ?
+
+**Effet de composition.** Sur 24 mois (appartements), les médianes départementales donnent
++ 23,6 % pour le neuf (4 847 contre 3 920 €/m², proche des 22 % de D-008). Mais la médiane des
+écarts calculés commune par commune donne + 35,7 % : le neuf se vend surtout dans des communes
+où l'ancien est moins cher que la moyenne. Le rapport affiche donc le surcoût médian à commune égale.
+
+**Comparabilité.** Une commune est comparable dès qu'elle compte au moins une vente neuve et une
+vente ancienne sur 24 mois, pour n'en exclure aucune. La comparaison est « fiable » à partir de
+10 ventes neuves et 30 anciennes. Résultat : 48 communes comparables, dont 13 fiables, avec un
+surcoût allant de + 11,0 % à + 52,5 % frais inclus. Les écarts les plus forts (jusqu'à + 176 %)
+reposent tous sur des comparaisons indicatives.
+
+**Frais d'acquisition.** Taux moyens retenus : 7,5 % dans l'ancien, 2,5 % dans le neuf
+(fourchettes publiées par les notaires : 7 à 8 % et 2 à 3 %). Le relèvement des droits de mutation
+dans les Yvelines en 2025 est couvert par la fourchette de l'ancien. Frais inclus, le surcoût médian
+passe de + 35,7 % à + 29,4 %. Les taux sont des mesures DAX à part : un seul endroit à modifier.
+
+**Granularité.** Courbe annuelle seulement : environ 80 ventes neuves par trimestre pour tout
+le département, quelques-unes par commune.
+
+**Maisons.** Aucune comparaison fiable (19 ventes de maisons neuves en 24 mois) : le texte
+dynamique l'annonce explicitement.
+
+## D-018 Budget : prix pour votre surface et classement
+
+**Décision.** Prix pour votre surface = prix médian au m² de la commune sur 24 mois × surface choisie.
+Classement : d'abord les communes accessibles, de la plus chère à la moins chère (la meilleure
+commune que permet le budget), puis les communes hors budget, du plus petit au plus grand dépassement.
+
+**Limite.** Le prix au m² diminue avec la surface ; la médiane toutes surfaces confondues donne une
+estimation optimiste pour les petites surfaces, prudente pour les grandes.
+
+## D-019 Navigation et cohérence entre pages
+
+- Les segments Appartement / Maison sont synchronisés sur les quatre pages : le rapport suit un
+  acquéreur qui cherche un type de bien. Le segment Ancien / Neuf n'est pas synchronisé sur la page
+  Neuf ou ancien, qui compare justement les deux.
+- La fiche commune est une page d'extraction (clic droit sur une commune). Champs d'extraction :
+  nom et code de la commune, pour que la carte (code) et les tableaux (nom) y mènent tous.
+  « Garder tous les filtres » est désactivé : sinon la matrice par type de bien, volontairement
+  indépendante des segments, serait filtrée elle aussi.
+- Une seule exception aux segments sur une page, et elle est annoncée dans le titre du visuel.
+- Grille commune à toutes les pages : 1920 × 1080, marges de 24 px, 12 px entre les blocs.
+- Notes de méthode affichées sur les pages Neuf ou ancien et Fiche commune, où les calculs sont
+  les moins intuitifs ; pour les autres pages, la méthode est dans le README.
+- Mention sur chaque page : projet personnel, données publiques, sans lien avec le Département
+  des Yvelines, dont le rapport reprend les couleurs.

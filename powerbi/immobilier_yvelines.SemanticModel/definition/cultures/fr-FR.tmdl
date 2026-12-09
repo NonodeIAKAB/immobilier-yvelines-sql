@@ -520,6 +520,16 @@ cultureInfo fr-FR
 			            },
 			            "Weight": 0.582
 			          }
+			        },
+			        {
+			          "Type de bien": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -535,6 +545,16 @@ cultureInfo fr-FR
 			        {
 			          "etat": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "État": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -1126,6 +1146,16 @@ cultureInfo fr-FR
 			          "prix médian m²": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Commune": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -1237,6 +1267,16 @@ cultureInfo fr-FR
 			        {
 			          "prix médian m² yvelines": {
 			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Yvelines": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -1882,6 +1922,16 @@ cultureInfo fr-FR
 			        },
 			        {
 			          "Ventes (24 mois)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Ventes": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -3223,9 +3273,370 @@ cultureInfo fr-FR
 			          }
 			        }
 			      ]
+			    },
+			    "entity__mesure.indice_prix_12_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Indice prix 12 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "indice prix 12 mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Indice vs Yvelines (100)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.rang_prix_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Rang prix texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "rang prix texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.titre_fiche_commune": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Titre fiche commune"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "titre fiche commune": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fiche commune": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "titre fiche community": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "titre fiche cooperative": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "titre fiche collective": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "fiche community": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "fiche cooperative": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "fiche collective": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.note_méthode_fiche": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Note méthode fiche"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "note méthode fiche": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Méthode": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
+			    "vente_has_commune": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "commune"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_communes"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "vente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_ventes"
+			        }
+			      ]
+			    },
+			    "entity__mesure_has_note_méthode_fiche": {
+			      "Binding": {
+			        "ConceptualEntity": "_Mesures"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__mesure": {
+			          "Target": {
+			            "Entity": "entity__mesure"
+			          }
+			        },
+			        "entity__mesure.note_méthode_fiche": {
+			          "Target": {
+			            "Entity": "entity__mesure.note_méthode_fiche"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__mesure"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.note_méthode_fiche"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_mesures_have_note_méthode_fiche"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_titre_fiche_commune": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.titre_fiche_commune": {
+			          "Target": {
+			            "Entity": "entity__mesure.titre_fiche_commune"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.titre_fiche_commune"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_titre_fiche_commune"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_titre_fiche_commune": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.titre_fiche_commune": {
+			          "Target": {
+			            "Entity": "entity__mesure.titre_fiche_commune"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.titre_fiche_commune"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_titre_fiche_commune"
+			        }
+			      ]
+			    },
+			    "entity__mesure_has_rang_prix_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "_Mesures"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__mesure": {
+			          "Target": {
+			            "Entity": "entity__mesure"
+			          }
+			        },
+			        "entity__mesure.rang_prix_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.rang_prix_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__mesure"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.rang_prix_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_mesures_have_rang_prix_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_indice_prix_12_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.indice_prix_12_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.indice_prix_12_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.indice_prix_12_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_indice_prix_12_mois"
+			        }
+			      ]
+			    },
 			    "vente_has_entity__mesure_note_méthode_neuf_ancien": {
 			      "Binding": {
 			        "ConceptualEntity": "Ventes"
@@ -6748,52 +7159,6 @@ cultureInfo fr-FR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "ventes_have_id_mutations"
-			        }
-			      ]
-			    },
-			    "vente_has_commune": {
-			      "Binding": {
-			        "ConceptualEntity": "Ventes"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "vente": {
-			          "Target": {
-			            "Entity": "vente"
-			          }
-			        },
-			        "commune": {
-			          "Target": {
-			            "Entity": "commune"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "vente"
-			            },
-			            "Object": {
-			              "Role": "commune"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "ventes_have_communes"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "commune"
-			            },
-			            "Object": {
-			              "Role": "vente"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "communes_have_ventes"
 			        }
 			      ]
 			    },

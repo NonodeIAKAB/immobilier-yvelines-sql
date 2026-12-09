@@ -556,6 +556,90 @@
             }
           ]
         }
+      },
+      {
+        "name": "8c69fed68bc6042943f3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Rang"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "e72f64b5e01fdec444f7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Communes"
+              }
+            },
+            "Property": "nom_commune"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "da25b3b44ab93df8326b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Prix médian m² 24 mois"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c99026e4081dd9b485df",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Écart au budget"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "40bc55c90bb24becc4db",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Nb ventes 24 mois"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b51ee76f334bb7bac8f1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Fiabilité 24 mois"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

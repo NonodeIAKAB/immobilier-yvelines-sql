@@ -863,6 +863,66 @@ table _Mesures
 		displayFolder: Affichage
 		lineageTag: 3f5dfed3-3155-44de-912c-60d009e96846
 
+	measure 'Indice prix 12 mois' =
+			
+			VAR PrixCommune = [Prix médian m² 12 mois]
+			VAR PrixYvelines =
+			    CALCULATE ( [Prix médian m² 12 mois], REMOVEFILTERS ( Communes ) )
+			RETURN
+			    IF ( NOT ISBLANK ( PrixCommune ), DIVIDE ( PrixCommune, PrixYvelines ) * 100 )
+		formatString: 0.
+		displayFolder: Fiche commune
+		lineageTag: a087673a-4201-429b-be9d-eb5c4f648613
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Rang prix texte' =
+			
+			VAR Prix = [Prix médian m² 12 mois]
+			VAR CommunesAvecPrix =
+			    FILTER ( ALL ( Communes ), NOT ISBLANK ( [Prix médian m² 12 mois] ) )
+			VAR Rang =
+			    RANKX ( CommunesAvecPrix, [Prix médian m² 12 mois], Prix, DESC, DENSE )
+			VAR Total = COUNTROWS ( CommunesAvecPrix )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Prix ) && HASONEVALUE ( Communes[code_commune] ),
+			        FORMAT ( Rang, "0" ) & IF ( Rang = 1, "re", "e" ) & " commune la plus chère sur " & FORMAT ( Total, "0" )
+			    )
+		displayFolder: Fiche commune
+		lineageTag: 5ac290d5-f56d-4d96-8f54-6b06b4787248
+
+	measure 'Titre fiche commune' =
+			
+			VAR Zone = SELECTEDVALUE ( Communes[nom_commune], "Commune" )
+			VAR TypeBien = SELECTEDVALUE ( Ventes[type_bien] )
+			VAR Etat = SELECTEDVALUE ( Ventes[etat] )
+			VAR TypeTxt =
+			    SWITCH ( TypeBien, "Appartement", "appartements", "Maison", "maisons", "logements" )
+			VAR EtatTxt =
+			    SWITCH (
+			        TRUE (),
+			        Etat = "Ancien" && TypeBien = "Maison", " anciennes",
+			        Etat = "Ancien", " anciens",
+			        Etat = "Neuf" && TypeBien = "Maison", " neuves",
+			        Etat = "Neuf", " neufs",
+			        ""
+			    )
+			RETURN
+			    "Fiche commune · " & Zone & " · " & TypeTxt & EtatTxt
+		displayFolder: Affichage
+		lineageTag: 2d8f449c-da01-47d6-b757-917c6c40eacd
+
+	measure 'Note méthode fiche' =
+			
+			"Indicateurs sur les 12 derniers mois, comparés aux 12 mois précédents. "
+			    & "Indice : prix médian au m² de la commune rapporté à celui des Yvelines (100). "
+			    & "Tableau par type de bien : 24 derniers mois, chaque case calculée séparément (ancien et neuf ne sont jamais mélangés). "
+			    & "Maisons neuves : DVF ne recense que celles vendues par un promoteur ; une maison construite par son propriétaire n'apparaît que comme achat de terrain. "
+			    & "Fiabilité : au moins 50 ventes = fiable, 30 à 49 = faible, moins de 30 = indicatif."
+		displayFolder: Affichage
+		lineageTag: bdbe0f71-a105-4983-bd64-12f3dd933fe2
+
 	partition _Mesures = m
 		mode: import
 		source =

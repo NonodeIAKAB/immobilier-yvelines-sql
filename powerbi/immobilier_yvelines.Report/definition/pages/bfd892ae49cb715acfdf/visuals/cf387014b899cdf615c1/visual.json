@@ -371,5 +371,121 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c104f82cd8e372099b1c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Communes"
+              }
+            },
+            "Property": "nom_commune"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "969a860c092366811fa1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Surcoût du neuf frais inclus"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "91d916148ab9a8a1678d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Prix médian m² ancien 24 mois"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d394a17311a36577147b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Prix médian m² neuf 24 mois"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2d743bf866f176be334f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Ventes ancien texte"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1a3432c1b6bdd89be99b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Ventes neuf texte"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b1d6725e616bc89af9b8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Surcoût hors frais texte"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "982311c9e5edd5957c21",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Fiabilité comparaison"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -538,5 +538,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a40b368937679132bfae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "Note méthode neuf ancien"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

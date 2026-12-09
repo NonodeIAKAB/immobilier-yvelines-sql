@@ -503,5 +503,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c66df65740b07dd68ec4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "À retenir"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

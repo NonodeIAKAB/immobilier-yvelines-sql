@@ -538,5 +538,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "92769c7b945dd74e7c27",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Mesures"
+              }
+            },
+            "Property": "À retenir neuf ou ancien"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
