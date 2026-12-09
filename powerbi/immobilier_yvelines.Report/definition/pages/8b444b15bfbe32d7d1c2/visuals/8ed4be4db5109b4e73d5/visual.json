@@ -45,7 +45,7 @@
               "queryRef": "_Mesures.Prix médian m² 12 mois",
               "nativeQueryRef": "Prix médian au m²",
               "displayName": "Prix médian au m²",
-              "format": "#,0.############### \"€\";-#,0.############### \"€\";#,0.############### \"€\""
+              "format": "#,0 \"€\";-#,0 \"€\";#,0 \"€\""
             },
             {
               "field": {

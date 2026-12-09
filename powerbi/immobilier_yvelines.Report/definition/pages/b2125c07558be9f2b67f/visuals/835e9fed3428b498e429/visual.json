@@ -4,10 +4,10 @@
   "position": {
     "x": 960,
     "y": 90,
-    "z": 7,
+    "z": 6000,
     "height": 150,
     "width": 936,
-    "tabOrder": 7
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -60,7 +60,7 @@
               "queryRef": "_Mesures.Prix médian m² 24 mois",
               "nativeQueryRef": "Prix médian des Yvelines (24 mois)",
               "displayName": "Prix médian des Yvelines (24 mois)",
-              "format": "#,0.############### \"€\";-#,0.############### \"€\";#,0.############### \"€\""
+              "format": "#,0 \"€\";-#,0 \"€\";#,0 \"€\""
             }
           ]
         }

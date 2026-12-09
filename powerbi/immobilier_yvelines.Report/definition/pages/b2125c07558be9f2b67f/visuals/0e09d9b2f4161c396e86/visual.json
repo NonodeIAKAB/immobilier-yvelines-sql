@@ -4,10 +4,10 @@
   "position": {
     "x": 486,
     "y": 90,
-    "z": 6,
+    "z": 5000,
     "height": 150,
     "width": 450,
-    "tabOrder": 6
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -181,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Surface recherchée (m²)'"
+                  "Value": "'2. Votre surface (m²)'"
                 }
               }
             },

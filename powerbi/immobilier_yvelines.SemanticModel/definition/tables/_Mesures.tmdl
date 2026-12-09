@@ -220,8 +220,9 @@ table _Mesures
 
 	measure 'Mention source' =
 			
-			"Source : DVF (données publiques) · ventes jusqu'au "
+			"Projet personnel réalisé à partir de données publiques (DVF), ventes jusqu'au "
 			    & FORMAT ( [Date fin données], "dd/mm/yyyy" )
+			    & ". Sans lien avec le Département des Yvelines."
 		displayFolder: Indicateurs 12 mois
 		lineageTag: c602687a-d224-4cfb-bd46-70f140ef1aab
 
@@ -486,6 +487,381 @@ table _Mesures
 			    & " m². En tête : les communes les plus chères encore accessibles. Les communes sans vente sur 24 mois ne sont pas classées."
 		displayFolder: Affichage
 		lineageTag: af0a4c4f-5555-443d-a4cc-5c40f5d8827c
+
+	measure 'Couleur texte fiabilité' =
+			
+			VAR N = [Nb ventes 24 mois]
+			RETURN
+			    IF ( N < 30, "#B0B1B2", "#2B2B2B" )
+		displayFolder: Affichage
+		lineageTag: c57fb4c9-e700-42ad-a4c1-809f9043b54a
+
+	measure 'Couleur écart budget' =
+			
+			VAR Ecart = [Écart au budget]
+			VAR N = [Nb ventes 24 mois]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Ecart ), BLANK (),
+			        Ecart >= 0 && N >= 30, "#8A0049",
+			        Ecart >= 0, "#E86AA6",
+			        N >= 30, "#58585A",
+			        "#C7C8C9"
+			    )
+		displayFolder: Affichage
+		lineageTag: a8813054-848f-41fa-a6ca-0adab7630897
+
+	measure 'Taux frais ancien' =
+			
+			0.075
+		formatString: 0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: d682ef97-b89c-4070-aa7b-f598368f7dd8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Taux frais neuf' =
+			
+			0.025
+		formatString: 0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: f2b9e4d4-77b0-492a-90ef-b7dd9302ef79
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Écart frais inclus' =
+			
+			VAR Ancien = [Prix médian m² ancien 24 mois] * ( 1 + [Taux frais ancien] )
+			VAR Neuf = [Prix médian m² neuf 24 mois] * ( 1 + [Taux frais neuf] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Prix médian m² ancien 24 mois] ) && NOT ISBLANK ( [Prix médian m² neuf 24 mois] ),
+			        DIVIDE ( Neuf - Ancien, Ancien )
+			    )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: 56bdf67b-9ccc-4899-bbff-affb14de983b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Surcoût médian frais inclus' =
+			
+			MEDIANX (
+			    FILTER ( VALUES ( Communes[code_commune] ), [Commune comparable] = 1 ),
+			    [Écart frais inclus]
+			)
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: 26915ecb-b1ed-49b9-b50b-da5c03eb1cbe
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Surcoût du neuf frais inclus' =
+			
+			IF ( [Commune comparable] = 1, [Écart frais inclus] )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: 3737b644-967a-4130-82c1-3bfcb300f1ce
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Commune comparable' =
+			
+			IF (
+			    [Nb ventes neuf 24 mois] >= 1 && [Nb ventes ancien 24 mois] >= 1,
+			    1
+			)
+		displayFolder: Neuf vs ancien
+		lineageTag: 141ede22-01c1-4d9a-8657-66f03feb6a74
+
+	measure 'Prix médian m² ancien 24 mois' =
+			
+			CALCULATE ( [Prix médian m² 24 mois], Ventes[etat] = "Ancien" )
+		formatString: #,##0 €
+		displayFolder: Neuf vs ancien
+		lineageTag: f5473bba-3824-4e67-bfa6-d44acca97cfe
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Prix médian m² neuf 24 mois' =
+			
+			CALCULATE ( [Prix médian m² 24 mois], Ventes[etat] = "Neuf" )
+		formatString: #,##0 €
+		displayFolder: Neuf vs ancien
+		lineageTag: 6dd63921-2cdc-4ec5-aebd-493b7cf13268
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Nb ventes ancien 24 mois' =
+			
+			CALCULATE ( [Nb ventes 24 mois], Ventes[etat] = "Ancien" )
+		formatString: 0
+		displayFolder: Neuf vs ancien
+		lineageTag: 2c8c4d08-1809-47d5-b256-1c5fb3b012d5
+
+	measure 'Nb ventes neuf 24 mois' =
+			
+			CALCULATE ( [Nb ventes 24 mois], Ventes[etat] = "Neuf" )
+		formatString: 0
+		displayFolder: Neuf vs ancien
+		lineageTag: cf122aea-b926-4dc7-b814-891b02ae72b2
+
+	measure 'Fiabilité comparaison' =
+			
+			VAR NbNeuf = [Nb ventes neuf 24 mois]
+			VAR NbAncien = [Nb ventes ancien 24 mois]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        [Commune comparable] <> 1, BLANK (),
+			        NbNeuf >= 10 && NbAncien >= 30, "Fiable",
+			        "Indicatif"
+			    )
+		displayFolder: Neuf vs ancien
+		lineageTag: b9931980-466c-4d64-a216-90b7164e7745
+
+	measure 'Écart brut neuf ancien' =
+			
+			VAR Ancien = [Prix médian m² ancien 24 mois]
+			VAR Neuf = [Prix médian m² neuf 24 mois]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Ancien ) && NOT ISBLANK ( Neuf ),
+			        DIVIDE ( Neuf - Ancien, Ancien )
+			    )
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: d72e862c-383d-4422-b586-1c512fc431c1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Surcoût médian hors frais' =
+			
+			MEDIANX (
+			    FILTER ( VALUES ( Communes[code_commune] ), [Commune comparable] = 1 ),
+			    [Écart brut neuf ancien]
+			)
+		formatString: +0.0 %;-0.0 %;0.0 %
+		displayFolder: Neuf vs ancien
+		lineageTag: c76dd37c-25ad-4b2b-a17f-9853677ddde3
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Communes comparables texte' =
+			
+			VAR Nb =
+			    SUMX ( VALUES ( Communes[code_commune] ), [Commune comparable] )
+			RETURN
+			    IF (
+			        ISBLANK ( Nb ),
+			        "Aucune",
+			        FORMAT ( Nb, "0" ) & IF ( Nb = 1, " commune", " communes" )
+			    )
+		displayFolder: Affichage
+		lineageTag: 9c91870b-a491-4ae1-81e8-b0dcb99aad94
+
+	measure 'Communes fiables texte' =
+			
+			VAR NbFiables =
+			    COUNTROWS (
+			        FILTER ( VALUES ( Communes[code_commune] ), [Fiabilité comparaison] = "Fiable" )
+			    )
+			RETURN
+			    "dont " & FORMAT ( COALESCE ( NbFiables, 0 ), "0" ) & " fiables"
+		displayFolder: Affichage
+		lineageTag: 1e97b50c-e4be-4295-8f1d-c4959ab3b04e
+
+	measure 'Couleur barre comparaison' =
+			
+			SWITCH (
+			    [Fiabilité comparaison],
+			    "Fiable", "#D20072",
+			    "Indicatif", "#F5B8D6"
+			)
+		displayFolder: Affichage
+		lineageTag: 75e9fc5d-453f-49d7-b8c6-844589403185
+
+	measure 'Surcoût hors frais texte' =
+			
+			VAR S = [Surcoût médian hors frais]
+			RETURN
+			    IF ( NOT ISBLANK ( S ), "Hors frais : " & FORMAT ( S, "+0.0 %;-0.0 %;0.0 %" ) )
+		displayFolder: Affichage
+		lineageTag: 4fe7fa47-415c-4e36-b23f-3bed2fc502a0
+
+	measure 'Ventes ancien texte' =
+			
+			VAR N = [Nb ventes ancien 24 mois]
+			RETURN
+			    IF ( NOT ISBLANK ( N ), FORMAT ( N, "#,##0" ) & IF ( N = 1, " vente", " ventes" ) & " sur 24 mois" )
+		displayFolder: Affichage
+		lineageTag: 6da2c75a-cfa4-438d-a044-81f0e14c8b08
+
+	measure 'Ventes neuf texte' =
+			
+			VAR N = [Nb ventes neuf 24 mois]
+			RETURN
+			    IF ( NOT ISBLANK ( N ), FORMAT ( N, "#,##0" ) & IF ( N = 1, " vente", " ventes" ) & " sur 24 mois" )
+		displayFolder: Affichage
+		lineageTag: 88e0fafa-61aa-451c-8023-01b817e1d769
+
+	measure 'Titre neuf ou ancien' =
+			
+			VAR TypeBien = SELECTEDVALUE ( Ventes[type_bien] )
+			VAR Zone = SELECTEDVALUE ( Communes[nom_commune] )
+			VAR TexteType =
+			    SWITCH ( TypeBien, "Appartement", " · appartements", "Maison", " · maisons", "" )
+			VAR TexteZone =
+			    IF ( ISBLANK ( Zone ), " dans les Yvelines", " à " & Zone )
+			RETURN
+			    "Neuf ou ancien ?" & TexteZone & TexteType
+		displayFolder: Affichage
+		lineageTag: 99b3e784-df88-4f4c-bb2d-b0de2f666082
+
+	measure 'Prix médian m² ancien' =
+			
+			CALCULATE ( [Prix médian m²], Ventes[etat] = "Ancien" )
+		formatString: #,##0 €
+		displayFolder: Neuf vs ancien
+		lineageTag: 53eea800-6e14-49e8-b21c-d823c6ecf487
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Prix médian m² neuf' =
+			
+			CALCULATE ( [Prix médian m²], Ventes[etat] = "Neuf" )
+		formatString: #,##0 €
+		displayFolder: Neuf vs ancien
+		lineageTag: d1a55dd3-5436-418b-99eb-190796185ed2
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'À retenir neuf ou ancien' =
+			
+			VAR Zone = SELECTEDVALUE ( Communes[nom_commune] )
+			VAR TypeTxt =
+			    SWITCH (
+			        SELECTEDVALUE ( Ventes[type_bien] ),
+			        "Appartement", "pour les appartements",
+			        "Maison", "pour les maisons",
+			        "tous biens confondus"
+			    )
+			VAR Pct = "0.0 %"
+			VAR Signe = "+0.0 %;-0.0 %;0.0 %"
+			
+			-- Cas d'une commune (clic sur une barre)
+			VAR NbNeuf = [Nb ventes neuf 24 mois]
+			VAR NbAncien = [Nb ventes ancien 24 mois]
+			VAR EcartFI = [Écart frais inclus]
+			VAR EcartHF = [Écart brut neuf ancien]
+			VAR SensFI = IF ( EcartFI >= 0, " de plus", " de moins" )
+			VAR TexteCommune =
+			    SWITCH (
+			        TRUE (),
+			        [Commune comparable] <> 1,
+			            "À " & Zone & ", aucune comparaison possible : il faut au moins une vente neuve et une vente ancienne sur 24 mois.",
+			        [Fiabilité comparaison] = "Fiable",
+			            "À " & Zone & ", le neuf coûte " & FORMAT ( ABS ( EcartFI ), Pct ) & SensFI
+			                & " que l'ancien, frais d'acquisition inclus (" & FORMAT ( EcartHF, Signe )
+			                & " hors frais). Comparaison fiable : " & FORMAT ( NbNeuf, "0" ) & " ventes neuves et "
+			                & FORMAT ( NbAncien, "#,##0" ) & " anciennes sur 24 mois.",
+			        "À " & Zone & ", le neuf coûterait " & FORMAT ( ABS ( EcartFI ), Pct ) & SensFI
+			            & " que l'ancien, frais inclus. Comparaison indicative : seulement " & FORMAT ( NbNeuf, "0" )
+			            & IF ( NbNeuf = 1, " vente neuve", " ventes neuves" )
+			            & " sur 24 mois, ce chiffre peut dépendre d'un seul programme immobilier."
+			    )
+			
+			-- Cas du département
+			VAR Surcout = [Surcoût médian frais inclus]
+			VAR SurcoutHF = [Surcoût médian hors frais]
+			VAR Comparables =
+			    FILTER ( VALUES ( Communes[code_commune] ), [Commune comparable] = 1 )
+			VAR Fiables =
+			    FILTER ( VALUES ( Communes[code_commune] ), [Fiabilité comparaison] = "Fiable" )
+			VAR NbFiables = COALESCE ( COUNTROWS ( Fiables ), 0 )
+			VAR MinF = MINX ( Fiables, [Écart frais inclus] )
+			VAR MaxF = MAXX ( Fiables, [Écart frais inclus] )
+			VAR MaxTous = MAXX ( Comparables, [Écart frais inclus] )
+			VAR AnneeFin = YEAR ( [Date fin données] )
+			VAR NbNeuf2022 =
+			    CALCULATE ( [Nb ventes], Ventes[etat] = "Neuf", Dates[Année] = 2022 )
+			VAR NbNeufFin =
+			    CALCULATE ( [Nb ventes], Ventes[etat] = "Neuf", Dates[Année] = AnneeFin )
+			VAR Neuf2022 = CALCULATE ( [Prix médian m² neuf], Dates[Année] = 2022 )
+			VAR NeufFin = CALCULATE ( [Prix médian m² neuf], Dates[Année] = AnneeFin )
+			VAR Ancien2022 = CALCULATE ( [Prix médian m² ancien], Dates[Année] = 2022 )
+			VAR AncienFin = CALCULATE ( [Prix médian m² ancien], Dates[Année] = AnneeFin )
+			VAR EvolNeuf = DIVIDE ( NeufFin - Neuf2022, Neuf2022 )
+			VAR EvolAncien = DIVIDE ( AncienFin - Ancien2022, Ancien2022 )
+			VAR Phrase1 =
+			    "Dans les Yvelines, " & TypeTxt & ", à commune égale, le neuf coûte en médiane "
+			        & FORMAT ( ABS ( Surcout ), Pct ) & IF ( Surcout >= 0, " de plus", " de moins" )
+			        & " que l'ancien, frais d'acquisition inclus (" & FORMAT ( SurcoutHF, Signe ) & " hors frais)."
+			VAR Phrase2 =
+			    SWITCH (
+			        TRUE (),
+			        NbFiables = 0,
+			            " Attention : aucune de ces comparaisons n'est fiable (moins de 10 ventes neuves par commune). Ces chiffres sont seulement indicatifs.",
+			        NbFiables = 1,
+			            " Une seule commune permet une comparaison fiable.",
+			        " Dans les " & FORMAT ( NbFiables, "0" ) & " communes où la comparaison est fiable, l'écart va de "
+			            & FORMAT ( MinF, Signe ) & " à " & FORMAT ( MaxF, Signe ) & "."
+			    )
+			VAR Phrase3 =
+			    IF (
+			        NbFiables >= 1 && MaxTous > MaxF,
+			        " Les écarts plus élevés du graphique reposent sur des comparaisons indicatives."
+			    )
+			VAR Phrase4 =
+			    IF (
+			        NbNeuf2022 >= 30 && NbNeufFin >= 30
+			            && NOT ISBLANK ( EvolNeuf ) && NOT ISBLANK ( EvolAncien ),
+			        " Depuis 2022, le prix du neuf a évolué de " & FORMAT ( EvolNeuf, Signe )
+			            & " et celui de l'ancien de " & FORMAT ( EvolAncien, Signe ) & " : l'écart entre les deux s'est "
+			            & IF ( EvolNeuf > EvolAncien, "creusé.", "réduit." )
+			    )
+			VAR TexteDepartement =
+			    IF (
+			        ISBLANK ( Surcout ),
+			        "Aucune commune n'a à la fois des ventes neuves et anciennes sur 24 mois pour ce type de bien.",
+			        Phrase1 & Phrase2 & Phrase3 & Phrase4
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( Zone ), TexteCommune, TexteDepartement )
+		displayFolder: Affichage
+		lineageTag: 90c27335-c664-4fd6-93d5-395b40664244
+
+	measure 'Note méthode neuf ancien' =
+			
+			VAR Fin = [Date fin données]
+			VAR Periode =
+			    DATESBETWEEN ( Dates[Date], EDATE ( Fin, -24 ) + 1, Fin )
+			VAR Total =
+			    CALCULATE (
+			        COUNTROWS ( Ventes ),
+			        Periode,
+			        REMOVEFILTERS ( Ventes[etat] ),
+			        REMOVEFILTERS ( Ventes[type_bien] )
+			    )
+			VAR Exclues =
+			    CALCULATE (
+			        COUNTROWS ( Ventes ),
+			        Periode,
+			        Ventes[motif] <> "retenue",
+			        REMOVEFILTERS ( Ventes[etat] ),
+			        REMOVEFILTERS ( Ventes[type_bien] )
+			    )
+			RETURN
+			    "Ventes DVF des 24 derniers mois. "
+			        & FORMAT ( Exclues, "#,##0" ) & " mutations sur " & FORMAT ( Total, "#,##0" )
+			        & " (" & FORMAT ( DIVIDE ( Exclues, Total ), "0 %" ) & ") sont écartées, notamment les ventes de plusieurs biens, "
+			        & "les biens sans surface et les prix au m² aberrants (règles complètes dans le README). "
+			        & "Frais d'acquisition estimés : " & FORMAT ( [Taux frais ancien], "0.0 %" ) & " dans l'ancien, "
+			        & FORMAT ( [Taux frais neuf], "0.0 %" ) & " dans le neuf (source : notaires.fr). "
+			        & "Comparaison fiable : au moins 10 ventes neuves et 30 anciennes dans la commune."
+		displayFolder: Affichage
+		lineageTag: 3f5dfed3-3155-44de-912c-60d009e96846
 
 	partition _Mesures = m
 		mode: import

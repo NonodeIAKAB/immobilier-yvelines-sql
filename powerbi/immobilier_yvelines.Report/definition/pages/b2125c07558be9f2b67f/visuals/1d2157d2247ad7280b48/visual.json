@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 90,
-    "z": 5,
+    "z": 4000,
     "height": 150,
     "width": 450,
-    "tabOrder": 5
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -181,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Votre budget (€)'"
+                  "Value": "'1. Votre budget (€)'"
                 }
               }
             },

@@ -2645,10 +2645,588 @@ cultureInfo fr-FR
 			          }
 			        }
 			      ]
+			    },
+			    "entity__mesure.soustitre_classement": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Sous-titre classement"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "sous-titre classement": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sous titre classement": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.couleur_texte_fiabilité": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Couleur texte fiabilité"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "couleur texte fiabilité": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.couleur_écart_budget": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Couleur écart budget"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "couleur écart budget": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "couleur écart account": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "couleur écart cost": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "couleur écart finance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.taux_frais_ancien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Taux frais ancien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "taux frais ancien": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.taux_frais_neuf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Taux frais neuf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "taux frais neuf": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.écart_frais_inclus": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Écart frais inclus"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "écart frais inclus": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.surcoût_médian_frais_inclus": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Surcoût médian frais inclus"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "surcoût médian frais inclus": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Surcoût du neuf, frais inclus": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.surcoût_du_neuf_frais_inclus": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Surcoût du neuf frais inclus"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "surcoût du neuf frais inclus": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.commune_comparable": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Commune comparable"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "commune comparable": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "community comparable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "cooperative comparable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "collective comparable": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_médian_m_ancien_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian m² ancien 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian m² ancien 24 mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prix au m² · ancien": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_médian_m_neuf_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian m² neuf 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian m² neuf 24 mois": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Prix au m² · neuf": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_ventes_ancien_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb ventes ancien 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb ventes ancien 24 mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.nb_ventes_neuf_24_mois": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Nb ventes neuf 24 mois"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "nb ventes neuf 24 mois": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.fiabilité_comparaison": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Fiabilité comparaison"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "fiabilité comparaison": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.écart_brut_neuf_ancien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Écart brut neuf ancien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "écart brut neuf ancien": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.surcoût_médian_hors_frais": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Surcoût médian hors frais"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "surcoût médian hors frais": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.communes_comparables_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Communes comparables texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "communes comparables texte": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Communes comparables": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.communes_fiables_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Communes fiables texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "communes fiables texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.couleur_barre_comparaison": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Couleur barre comparaison"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "couleur barre comparaison": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.surcoût_hors_frais_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Surcoût hors frais texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "surcoût hors frais texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.ventes_ancien_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Ventes ancien texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventes ancien texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.ventes_neuf_texte": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Ventes neuf texte"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ventes neuf texte": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.titre_neuf_ou_ancien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Titre neuf ou ancien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "titre neuf ou ancien": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_médian_m_ancien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian m² ancien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian m² ancien": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Ancien": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.prix_médian_m_neuf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Prix médian m² neuf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "prix médian m² neuf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Neuf": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.à_retenir_neuf_ou_ancien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "À retenir neuf ou ancien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "à retenir neuf ou ancien": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "À retenir": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "entity__mesure.note_méthode_neuf_ancien": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Mesures",
+			          "ConceptualProperty": "Note méthode neuf ancien"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "note méthode neuf ancien": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "Méthode": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
-			    "vente_has_commune": {
+			    "vente_has_entity__mesure_note_méthode_neuf_ancien": {
 			      "Binding": {
 			        "ConceptualEntity": "Ventes"
 			      },
@@ -2659,9 +3237,9 @@ cultureInfo fr-FR
 			            "Entity": "vente"
 			          }
 			        },
-			        "commune": {
+			        "entity__mesure.note_méthode_neuf_ancien": {
 			          "Target": {
-			            "Entity": "commune"
+			            "Entity": "entity__mesure.note_méthode_neuf_ancien"
 			          }
 			        }
 			      },
@@ -2672,25 +3250,1134 @@ cultureInfo fr-FR
 			              "Role": "vente"
 			            },
 			            "Object": {
-			              "Role": "commune"
+			              "Role": "entity__mesure.note_méthode_neuf_ancien"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "ventes_have_communes"
+			          "ID": "ventes_have_note_méthode_neuf_ancien"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_à_retenir_neuf_ou_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
 			        },
+			        "entity__mesure.à_retenir_neuf_ou_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.à_retenir_neuf_ou_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.à_retenir_neuf_ou_ancien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_à_retenir_neuf_ou_ancien"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_à_retenir_neuf_ou_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.à_retenir_neuf_ou_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.à_retenir_neuf_ou_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
 			        {
 			          "Attribute": {
 			            "Subject": {
 			              "Role": "commune"
 			            },
 			            "Object": {
-			              "Role": "vente"
+			              "Role": "entity__mesure.à_retenir_neuf_ou_ancien"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "communes_have_ventes"
+			          "ID": "communes_have_à_retenir_neuf_ou_ancien"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_médian_m_neuf": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_médian_m_neuf": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian_m_neuf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian_m_neuf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_médian_m_neuf"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_médian_m_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_médian_m_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian_m_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian_m_ancien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_médian_m_ancien"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_titre_neuf_ou_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.titre_neuf_ou_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.titre_neuf_ou_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.titre_neuf_ou_ancien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_titre_neuf_ou_ancien"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_titre_neuf_ou_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.titre_neuf_ou_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.titre_neuf_ou_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.titre_neuf_ou_ancien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_titre_neuf_ou_ancien"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_ventes_neuf_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.ventes_neuf_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.ventes_neuf_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.ventes_neuf_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_ventes_neuf_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_ventes_ancien_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.ventes_ancien_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.ventes_ancien_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.ventes_ancien_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_ventes_ancien_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_surcoût_hors_frais_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.surcoût_hors_frais_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_hors_frais_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_hors_frais_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_surcoût_hors_frais_texte"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_surcoût_hors_frais_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.surcoût_hors_frais_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_hors_frais_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_hors_frais_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_surcoût_hors_frais_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_couleur_barre_comparaison": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.couleur_barre_comparaison": {
+			          "Target": {
+			            "Entity": "entity__mesure.couleur_barre_comparaison"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couleur_barre_comparaison"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_couleur_barre_comparaison"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_communes_fiables_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.communes_fiables_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_fiables_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_fiables_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_communes_fiables_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_communes_comparables_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.communes_comparables_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_comparables_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_comparables_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_communes_comparables_texte"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_communes_comparables_texte": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.communes_comparables_texte": {
+			          "Target": {
+			            "Entity": "entity__mesure.communes_comparables_texte"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.communes_comparables_texte"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_communes_comparables_texte"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_surcoût_médian_hors_frais": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.surcoût_médian_hors_frais": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_médian_hors_frais"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_médian_hors_frais"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_surcoût_médian_hors_frais"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_surcoût_médian_hors_frais": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.surcoût_médian_hors_frais": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_médian_hors_frais"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_médian_hors_frais"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_surcoût_médian_hors_frais"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_écart_brut_neuf_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.écart_brut_neuf_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_brut_neuf_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_brut_neuf_ancien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_écart_brut_neuf_ancien"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_fiabilité_comparaison": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.fiabilité_comparaison": {
+			          "Target": {
+			            "Entity": "entity__mesure.fiabilité_comparaison"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.fiabilité_comparaison"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_fiabilité_comparaison"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_nb_ventes_neuf_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.nb_ventes_neuf_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_ventes_neuf_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_ventes_neuf_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_nb_ventes_neuf_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_nb_ventes_ancien_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.nb_ventes_ancien_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.nb_ventes_ancien_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.nb_ventes_ancien_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_nb_ventes_ancien_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_médian_m_neuf_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_médian_m_neuf_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian_m_neuf_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian_m_neuf_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_médian_m_neuf_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_prix_médian_m_ancien_24_mois": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.prix_médian_m_ancien_24_mois": {
+			          "Target": {
+			            "Entity": "entity__mesure.prix_médian_m_ancien_24_mois"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.prix_médian_m_ancien_24_mois"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_prix_médian_m_ancien_24_mois"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_commune_comparable": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.commune_comparable": {
+			          "Target": {
+			            "Entity": "entity__mesure.commune_comparable"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.commune_comparable"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_commune_comparable"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_surcoût_du_neuf_frais_inclus": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.surcoût_du_neuf_frais_inclus": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_du_neuf_frais_inclus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_du_neuf_frais_inclus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_surcoût_du_neuf_frais_inclus"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_surcoût_médian_frais_inclus": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.surcoût_médian_frais_inclus": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_médian_frais_inclus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_médian_frais_inclus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_surcoût_médian_frais_inclus"
+			        }
+			      ]
+			    },
+			    "commune_has_entity__mesure_surcoût_médian_frais_inclus": {
+			      "Binding": {
+			        "ConceptualEntity": "Communes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        },
+			        "entity__mesure.surcoût_médian_frais_inclus": {
+			          "Target": {
+			            "Entity": "entity__mesure.surcoût_médian_frais_inclus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.surcoût_médian_frais_inclus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_surcoût_médian_frais_inclus"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_écart_frais_inclus": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.écart_frais_inclus": {
+			          "Target": {
+			            "Entity": "entity__mesure.écart_frais_inclus"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.écart_frais_inclus"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_écart_frais_inclus"
+			        }
+			      ]
+			    },
+			    "entity__mesure_has_taux_frais_neuf": {
+			      "Binding": {
+			        "ConceptualEntity": "_Mesures"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__mesure": {
+			          "Target": {
+			            "Entity": "entity__mesure"
+			          }
+			        },
+			        "entity__mesure.taux_frais_neuf": {
+			          "Target": {
+			            "Entity": "entity__mesure.taux_frais_neuf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__mesure"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.taux_frais_neuf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_mesures_have_taux_frais_neuf"
+			        }
+			      ]
+			    },
+			    "entity__mesure_has_taux_frais_ancien": {
+			      "Binding": {
+			        "ConceptualEntity": "_Mesures"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "entity__mesure": {
+			          "Target": {
+			            "Entity": "entity__mesure"
+			          }
+			        },
+			        "entity__mesure.taux_frais_ancien": {
+			          "Target": {
+			            "Entity": "entity__mesure.taux_frais_ancien"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "entity__mesure"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.taux_frais_ancien"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "Phrasing_mesures_have_taux_frais_ancien"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_couleur_écart_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.couleur_écart_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.couleur_écart_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couleur_écart_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_couleur_écart_budget"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_couleur_écart_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.couleur_écart_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.couleur_écart_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couleur_écart_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_couleur_écart_budget"
+			        }
+			      ]
+			    },
+			    "budget_has_entity__mesure_couleur_écart_budget": {
+			      "Binding": {
+			        "ConceptualEntity": "Budget"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "budget": {
+			          "Target": {
+			            "Entity": "budget"
+			          }
+			        },
+			        "entity__mesure.couleur_écart_budget": {
+			          "Target": {
+			            "Entity": "entity__mesure.couleur_écart_budget"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "budget"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couleur_écart_budget"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "budgets_have_couleur_écart_budget"
+			        }
+			      ]
+			    },
+			    "vente_has_entity__mesure_couleur_texte_fiabilité": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "entity__mesure.couleur_texte_fiabilité": {
+			          "Target": {
+			            "Entity": "entity__mesure.couleur_texte_fiabilité"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.couleur_texte_fiabilité"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_couleur_texte_fiabilité"
+			        }
+			      ]
+			    },
+			    "surface_has_entity__mesure_soustitre_classement": {
+			      "Binding": {
+			        "ConceptualEntity": "Surface"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "surface": {
+			          "Target": {
+			            "Entity": "surface"
+			          }
+			        },
+			        "entity__mesure.soustitre_classement": {
+			          "Target": {
+			            "Entity": "entity__mesure.soustitre_classement"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "surface"
+			            },
+			            "Object": {
+			              "Role": "entity__mesure.soustitre_classement"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "surfaces_have_soustitre_classement"
 			        }
 			      ]
 			    },
@@ -5061,6 +6748,52 @@ cultureInfo fr-FR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "ventes_have_id_mutations"
+			        }
+			      ]
+			    },
+			    "vente_has_commune": {
+			      "Binding": {
+			        "ConceptualEntity": "Ventes"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "vente": {
+			          "Target": {
+			            "Entity": "vente"
+			          }
+			        },
+			        "commune": {
+			          "Target": {
+			            "Entity": "commune"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "vente"
+			            },
+			            "Object": {
+			              "Role": "commune"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "ventes_have_communes"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "commune"
+			            },
+			            "Object": {
+			              "Role": "vente"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "communes_have_ventes"
 			        }
 			      ]
 			    },
