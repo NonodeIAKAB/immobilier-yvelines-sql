@@ -1,32 +1,20 @@
--- =====================================================================================
--- Export pour Power BI : ventes une par une (les médianes doivent être recalculées
--- à chaque filtre) et liste des communes.
--- Les fichiers produits contiennent des données ligne à ligne : ils restent en local
--- et sont exclus de Git (D-000).
--- Prérequis : le dossier export/ existe à la racine du projet (mkdir export).
--- Usage : duckdb dvf.duckdb, puis .read sql/export/export_powerbi.sql
--- Dépend de : ventes (02), ventes_motif (03).
--- =====================================================================================
+-- Export des données pour Power BI (aucune donnée ligne à ligne n'est versionnée : D-000)
+-- Prérequis : dossier export/ à la racine du dépôt (mkdir export)
+-- Usage : duckdb dvf.duckdb  puis  .read sql/export/export_powerbi.sql
 
--- Table de faits : 1 ligne = 1 vente, toutes les ventes (le motif permet de filtrer
--- sur 'retenue' et de reconstruire l'entonnoir dans le rapport). 117 635 lignes attendues.
+-- Ventes : une ligne par vente, avec le motif de rétention (117 635 lignes)
 COPY (
-    SELECT id_mutation,
-           date_vente,
-           code_commune,
-           motif,
-           type_bien,
-           etat,
-           surface_habitable,
-           prix,
-           prix_m2
+    SELECT id_mutation, date_vente, code_commune, motif, type_bien, etat,
+           surface_habitable, prix, prix_m2
     FROM ventes_motif
 ) TO 'export/ventes.parquet' (FORMAT parquet);
 
--- Dimension communes : 1 ligne = 1 commune. 259 lignes attendues.
+-- Communes : un nom par code INSEE (259 lignes)
+-- MODE et non MIN : certaines mutations DVF couvrent plusieurs communes, et une
+-- même commune peut porter ponctuellement le nom d'une voisine. On retient le
+-- nom le plus fréquent pour chaque code (voir décision D-0xx).
 COPY (
-    SELECT code_commune,
-           MIN(nom_commune) AS nom_commune
+    SELECT code_commune, MODE(nom_commune) AS nom_commune
     FROM ventes
     GROUP BY code_commune
     ORDER BY code_commune

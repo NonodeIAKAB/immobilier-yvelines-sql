@@ -296,3 +296,17 @@ Part calculée par rapport aux logements neufs vendus à l'unité et retenus (3 
 sont comptées ici. Les maisons construites par des particuliers sur leur propre terrain
 n'apparaissent pas comme du neuf : les DVF enregistrent la vente du terrain, pas la construction.
 
+## D-014 : nom de commune le plus fréquent par code INSEE
+
+**Constat.** La table Communes de l'export Power BI prenait `MIN(nom_commune)` par code.
+9 codes sur 259 portaient le nom d'une commune voisine (ex. 78358 Maisons-Laffitte
+affichée « Le Mesnil-le-Roi »), à cause d'une seule ligne parasite sur plus de 2 000.
+
+**Cause.** Certaines mutations DVF couvrent plusieurs communes ; une ligne peut porter
+le nom d'une voisine. `MIN` retient le premier nom alphabétique, pas le plus fréquent.
+
+**Décision.** `MODE(nom_commune)` : le nom le plus fréquent pour chaque code.
+
+**Contrôle.** `sql/controle/controle_noms_communes.sql` renvoie 0 ligne.
+Les indicateurs n'étaient pas faussés (calculés par code) ; seuls les libellés l'étaient.
+
